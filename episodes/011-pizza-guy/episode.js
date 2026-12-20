@@ -25,6 +25,46 @@ window.EPISODE = {
       "hair": { "style": "buzz", "color": "#9a9a9a" },
       "hat": { "style": "none" },
       "face": { "eyes": "glasses" }
+    },
+    "baker": {
+      "name": "Baker",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#f4f1ea", "pattern": "plain", "style": "tee", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#8d6e63", "shoe": "#222222" },
+      "hair": { "style": "buzz", "color": "#6d4c41" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "dots" }
+    },
+    "kid": {
+      "name": "Kid",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#29b6f6", "pattern": "plain", "style": "tee", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#455a64", "shoe": "#222222" },
+      "hair": { "style": "messy", "color": "#3e2723" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "dots" }
+    },
+    "grandma": {
+      "name": "Grandma",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#ab47bc", "pattern": "plain", "style": "tee", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#5d4037", "shoe": "#222222" },
+      "hair": { "style": "bun", "color": "#e0e0e0" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "glasses" }
+    },
+    "mailman": {
+      "name": "Mailman",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#3f51b5", "pattern": "plain", "style": "jacket", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#263238", "shoe": "#222222" },
+      "hair": { "style": "buzz", "color": "#212121" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "dots" }
     }
   },
   "world": [
@@ -251,6 +291,34 @@ window.EPISODE = {
           "rot": -90,
           "anim": "wave",
           "face": "smile"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "lookUp",
+          "face": "shock"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "lookUp",
+          "face": "shock"
         }
       ],
       "props": [
@@ -282,6 +350,34 @@ window.EPISODE = {
           "rot": 0,
           "anim": "shrug",
           "face": "nervous"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "talk",
+          "face": "happy"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "crossArms",
+          "face": "nervous"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "idle",
+          "face": "smug"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "lookAround",
+          "face": "smile"
         }
       ],
       "props": [
@@ -311,6 +407,34 @@ window.EPISODE = {
           "anim": "give",
           "face": "smile",
           "hold": "gift"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "lookUp",
+          "face": "shock"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "lookUp",
+          "face": "shock"
         }
       ],
       "props": [
@@ -336,6 +460,34 @@ window.EPISODE = {
           "rot": 0,
           "anim": "facepalm",
           "face": "sad"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "lookAround",
+          "face": "smug"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "wave",
+          "face": "smile"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "point",
+          "face": "happy"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "nod",
+          "face": "nervous"
         }
       ],
       "props": [
@@ -365,6 +517,34 @@ window.EPISODE = {
           "at": [-4, 6],
           "rot": 0,
           "anim": "cower",
+          "face": "shock"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "lookUp",
+          "face": "shock"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "lookUp",
           "face": "shock"
         }
       ],
@@ -440,6 +620,34 @@ window.EPISODE = {
           "rot": -90,
           "anim": "cheer",
           "face": "happy"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "nod",
+          "face": "happy"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "talk",
+          "face": "nervous"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "crossArms",
+          "face": "smug"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "idle",
+          "face": "smile"
         }
       ],
       "props": [
@@ -465,6 +673,34 @@ window.EPISODE = {
           "rot": 0,
           "anim": "panic",
           "face": "scared"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "panic",
+          "face": "shock"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "scared",
+          "face": "shock"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "panic",
+          "face": "shock"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "scared",
+          "face": "shock"
         }
       ],
       "props": [
@@ -490,6 +726,34 @@ window.EPISODE = {
           "anim": "point",
           "face": "shock",
           "hold": "phone"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "idle",
+          "face": "smug"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "lookAround",
+          "face": "smile"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "wave",
+          "face": "happy"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "point",
+          "face": "nervous"
         }
       ],
       "props": []
@@ -505,6 +769,34 @@ window.EPISODE = {
           "anim": "idle",
           "face": "shock",
           "hold": "phone"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "talk",
+          "face": "smile"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "crossArms",
+          "face": "happy"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "idle",
+          "face": "nervous"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "lookAround",
+          "face": "smug"
         }
       ],
       "props": []
@@ -519,6 +811,34 @@ window.EPISODE = {
           "rot": 0,
           "anim": "idle",
           "face": "shock"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "point",
+          "face": "happy"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "nod",
+          "face": "nervous"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "talk",
+          "face": "smug"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "crossArms",
+          "face": "smile"
         }
       ],
       "props": [
@@ -528,6 +848,7 @@ window.EPISODE = {
           "scale": 2.18,
           "anim": "idle",
           "color": "#b06a3b",
+          "tank": true,
           "y": 0
         },
         {
@@ -552,6 +873,34 @@ window.EPISODE = {
           "rot": 0,
           "anim": "facepalm",
           "face": "smile"
+        },
+        {
+          "id": "baker",
+          "at": [-17, -8],
+          "rot": 55,
+          "anim": "cheer",
+          "face": "laugh"
+        },
+        {
+          "id": "kid",
+          "at": [15, -9],
+          "rot": -49,
+          "anim": "cheer",
+          "face": "laugh"
+        },
+        {
+          "id": "grandma",
+          "at": [-27, -2],
+          "rot": 77,
+          "anim": "cheer",
+          "face": "laugh"
+        },
+        {
+          "id": "mailman",
+          "at": [26, -1],
+          "rot": -79,
+          "anim": "cheer",
+          "face": "laugh"
         }
       ],
       "props": [
@@ -560,7 +909,8 @@ window.EPISODE = {
           "at": [6, 8],
           "scale": 2.18,
           "anim": "hop",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         },
         {
           "type": "gift",

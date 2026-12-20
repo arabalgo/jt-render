@@ -882,8 +882,8 @@ function makeAnimal(kind, color) {
 }
 // TANK: John's bodybuilder bulldog, upright, built from the character bible (three/jon.js makeTank spec).
 // Unit size: about 2.7 tall at scale 1, so the usual dog scale 2.3 makes him a bit taller and twice as wide as John.
-function makeTank() {
-  const FUR = '#b06a3b', CREAM = '#f6efe4', BROW = '#4a2a16', EAR = '#8e5530', IRIS = '#3a2416';
+function makeTank(fur) {
+  const FUR = fur || '#b06a3b', CREAM = '#f6efe4', BROW = '#4a2a16', EAR = '#8e5530', IRIS = '#3a2416';
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
   const mat = c => new THREE.MeshLambertMaterial({ color: c });
   const sph = (p, r, c, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 16), typeof c === 'string' ? mat(c) : c); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; m.receiveShadow = true; p.add(m); return m; };
@@ -1124,7 +1124,7 @@ function makePoster(spec) {
   return { g, body, legs: [], h: ph };
 }
 const PROP_MAKERS = {
-  cat: c => makeAnimal('cat', c), dog: c => (String(c).toLowerCase() === '#b06a3b' ? makeTank() : makeAnimal('dog', c)), tank: () => makeTank(), mouse: c => makeAnimal('mouse', c), bunny: c => makeAnimal('bunny', c),
+  cat: c => makeAnimal('cat', c), dog: (c, s) => ((s && s.tank) || String(c).toLowerCase() === '#b06a3b' ? makeTank(c) : makeAnimal('dog', c)), tank: c => makeTank(c), mouse: c => makeAnimal('mouse', c), bunny: c => makeAnimal('bunny', c),
   frog: makeFrogProp, car: makeCar, gift: makeGift, orb: makeOrb, bed: makeBed, chair: makeChair, bench: makeBench, ball: makeBall,
   tv: (c, s) => makeTV(s), cups: (c, s) => makeCups(s), poster: (c, s) => makePoster(s),
 };

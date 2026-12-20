@@ -25,6 +25,26 @@ window.EPISODE = {
       "hair": { "style": "buzz", "color": "#9a9a9a" },
       "hat": { "style": "none" },
       "face": { "eyes": "glasses" }
+    },
+    "girl": {
+      "name": "Girl",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#ffca28", "pattern": "plain", "style": "tee", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#6a1b9a", "shoe": "#222222" },
+      "hair": { "style": "bun", "color": "#5d4037" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "dots" }
+    },
+    "grandma": {
+      "name": "Grandma",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#ab47bc", "pattern": "plain", "style": "tee", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#5d4037", "shoe": "#222222" },
+      "hair": { "style": "bun", "color": "#e0e0e0" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "glasses" }
     }
   },
   "world": [
@@ -110,6 +130,20 @@ window.EPISODE = {
           "face": "shock",
           "y": 2,
           "toY": 7
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "lookUp",
+          "face": "shock"
         }
       ],
       "props": [
@@ -119,6 +153,7 @@ window.EPISODE = {
           "scale": 2.31,
           "anim": "float",
           "color": "#b06a3b",
+          "tank": true,
           "y": 3,
           "toY": 9
         },
@@ -141,6 +176,20 @@ window.EPISODE = {
           "rot": 0,
           "anim": "point",
           "face": "shock"
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "talk",
+          "face": "happy"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "crossArms",
+          "face": "nervous"
         }
       ],
       "props": [
@@ -149,7 +198,8 @@ window.EPISODE = {
           "at": [5, 1],
           "scale": 2.31,
           "anim": "idle",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         },
         {
           "type": "ball",
@@ -170,6 +220,20 @@ window.EPISODE = {
           "rot": 0,
           "anim": "scared",
           "face": "shock"
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "point",
+          "face": "nervous"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "nod",
+          "face": "smug"
         }
       ],
       "props": [
@@ -178,7 +242,8 @@ window.EPISODE = {
           "at": [5, 1],
           "scale": 2.31,
           "anim": "idle",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         },
         {
           "type": "ball",
@@ -208,6 +273,20 @@ window.EPISODE = {
           "face": "laugh",
           "y": 0,
           "toY": 8
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "lookUp",
+          "face": "shock"
         }
       ],
       "props": [
@@ -216,7 +295,8 @@ window.EPISODE = {
           "at": [5, 1],
           "scale": 2.31,
           "anim": "idle",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         }
       ]
     },
@@ -231,6 +311,20 @@ window.EPISODE = {
           "anim": "float",
           "face": "shock",
           "y": 6
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "crossArms",
+          "face": "smile"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "idle",
+          "face": "happy"
         }
       ],
       "props": [
@@ -239,7 +333,8 @@ window.EPISODE = {
           "at": [5, 1],
           "scale": 2.45,
           "anim": "idle",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         }
       ]
     },
@@ -254,6 +349,20 @@ window.EPISODE = {
           "anim": "float",
           "face": "nervous",
           "y": 6
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "nod",
+          "face": "happy"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "talk",
+          "face": "nervous"
         }
       ],
       "props": [
@@ -262,7 +371,8 @@ window.EPISODE = {
           "at": [5, 1],
           "scale": 2.45,
           "anim": "hop",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         }
       ]
     },
@@ -277,6 +387,20 @@ window.EPISODE = {
           "anim": "float",
           "face": "shock",
           "y": 7
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "panic",
+          "face": "shock"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "scared",
+          "face": "shock"
         }
       ],
       "props": [
@@ -286,6 +410,7 @@ window.EPISODE = {
           "scale": 2.31,
           "anim": "float",
           "color": "#b06a3b",
+          "tank": true,
           "y": 2,
           "toY": 8
         },
@@ -320,6 +445,20 @@ window.EPISODE = {
           "face": "shock",
           "y": 0,
           "toY": 9
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "idle",
+          "face": "smug"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "lookAround",
+          "face": "smile"
         }
       ],
       "props": []
@@ -344,6 +483,20 @@ window.EPISODE = {
           "anim": "float",
           "face": "smile",
           "y": 8
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "talk",
+          "face": "smile"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "crossArms",
+          "face": "happy"
         }
       ],
       "props": []
@@ -364,6 +517,20 @@ window.EPISODE = {
           "anim": "panic",
           "face": "scared",
           "y": 8
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "point",
+          "face": "happy"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "nod",
+          "face": "nervous"
         }
       ],
       "props": [
@@ -373,6 +540,7 @@ window.EPISODE = {
           "scale": 2.31,
           "anim": "float",
           "color": "#b06a3b",
+          "tank": true,
           "y": 8
         }
       ]
@@ -388,6 +556,20 @@ window.EPISODE = {
           "anim": "float",
           "face": "laugh",
           "y": 9
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "lookAround",
+          "face": "nervous"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "wave",
+          "face": "smug"
         }
       ],
       "props": [
@@ -397,6 +579,7 @@ window.EPISODE = {
           "scale": 2.31,
           "anim": "walk",
           "color": "#b06a3b",
+          "tank": true,
           "to": [-4, 3],
           "y": 9
         },
@@ -420,6 +603,20 @@ window.EPISODE = {
           "face": "shock",
           "y": 6,
           "toY": 0
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "panic",
+          "face": "shock"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "scared",
+          "face": "shock"
         }
       ],
       "props": [
@@ -429,6 +626,7 @@ window.EPISODE = {
           "scale": 2.31,
           "anim": "fall",
           "color": "#b06a3b",
+          "tank": true,
           "y": 8
         }
       ],
@@ -446,6 +644,20 @@ window.EPISODE = {
           "rot": 0,
           "anim": "lie",
           "face": "laugh"
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "nod",
+          "face": "smile"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "talk",
+          "face": "happy"
         }
       ],
       "props": [
@@ -454,7 +666,8 @@ window.EPISODE = {
           "at": [3, 3],
           "scale": 2.45,
           "anim": "idle",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         }
       ]
     },
@@ -469,6 +682,20 @@ window.EPISODE = {
           "anim": "shrug",
           "face": "sad",
           "talk": true
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "wave",
+          "face": "happy"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "point",
+          "face": "nervous"
         }
       ],
       "props": [
@@ -477,7 +704,8 @@ window.EPISODE = {
           "at": [6, 3],
           "scale": 2.31,
           "anim": "idle",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         }
       ]
     },
@@ -492,6 +720,20 @@ window.EPISODE = {
           "anim": "hold",
           "face": "shock",
           "hold": "note"
+        },
+        {
+          "id": "girl",
+          "at": [-21, -10],
+          "rot": 56,
+          "anim": "cheer",
+          "face": "laugh"
+        },
+        {
+          "id": "grandma",
+          "at": [21, -11],
+          "rot": -54,
+          "anim": "cheer",
+          "face": "laugh"
         }
       ],
       "props": [
@@ -500,7 +742,8 @@ window.EPISODE = {
           "at": [3, 3],
           "scale": 2.18,
           "anim": "idle",
-          "color": "#b06a3b"
+          "color": "#b06a3b",
+          "tank": true
         }
       ],
       "hold": 1.4

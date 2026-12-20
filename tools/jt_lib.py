@@ -16,7 +16,27 @@ CAST = {
     "librarian": person("Librarian", "#7a4fa3", "#bbbbbb", "tee", "#4a4a4a", "bun", "glasses"),
     "cop": person("Inspector", "#2c3e63", "#333333", "jacket", "#2c3e63", "buzz"),
     "guy": person("Pizza guy", "#d9381e", "#222222", "tee", "#333333", "buzz"),
+    # townspeople who watch and react in the background of every scene
+    "baker": person("Baker", "#f4f1ea", "#6d4c41", "tee", "#8d6e63", "buzz"),
+    "kid": person("Kid", "#29b6f6", "#3e2723", "tee", "#455a64", "messy"),
+    "grandma": person("Grandma", "#ab47bc", "#e0e0e0", "tee", "#5d4037", "bun", "glasses"),
+    "mailman": person("Mailman", "#3f51b5", "#212121", "jacket", "#263238", "buzz"),
+    "girl": person("Girl", "#ffca28", "#5d4037", "tee", "#6a1b9a", "bun"),
 }
+CROWD_OUT = [("baker", [-17, -8]), ("kid", [15, -9]), ("grandma", [-27, -2]), ("mailman", [26, -1])]
+CROWD_IN = [("girl", [-21, -10]), ("grandma", [21, -11])]
+CROWD_MOOD = ["idle", "talk", "point", "lookAround", "crossArms", "nod", "wave"]
+
+def crowd_for(spots, i, text, fx, last):
+    import math
+    out = []
+    for k, (cid, (x, z)) in enumerate(spots):
+        if last: anim, face = "cheer", "laugh"
+        elif "shake" in fx: anim, face = ("scared", "shock") if k % 2 else ("panic", "shock")
+        elif "!" in text: anim, face = ("point", "shock") if k % 2 == 0 else ("lookUp", "shock")
+        else: anim, face = CROWD_MOOD[(i + k * 3) % len(CROWD_MOOD)], ["smile", "happy", "nervous", "smug"][(i + k) % 4]
+        out.append({"id": cid, "at": [x, z], "rot": round(math.degrees(math.atan2(-x, -z + 4))), "anim": anim, "face": face})
+    return out
 SHOTS = [("wide", "orbit"), ("medium", "flyby"), ("close", "push"), ("medium", "orbit"),
          ("low", "tiltUp"), ("medium", "pull"), ("close", "crash"), ("high", "orbit")]
 
@@ -38,7 +58,7 @@ def fix_prop(p):
     return p
 
 def dog(at, color=TANK, scale=3.4, anim="idle", **k):
-    d = {"type": "dog", "at": list(at), "scale": scale, "anim": PROP_ANIM.get(anim, anim), "color": color}
+    d = {"type": "dog", "at": list(at), "scale": scale, "anim": PROP_ANIM.get(anim, anim), "color": color, "tank": True}
     d.update(k)
     return d
 
@@ -46,7 +66,9 @@ class Story:
     def __init__(self, slug, title, world, season="summer", time="day", weather="clear", cast=()):
         self.slug, self.title, self.world = slug, title, world
         self.season, self.time, self.weather = season, time, weather
-        self.cast = {k: CAST[k] for k in cast}
+        indoor = any(w.get("type") == "room" for w in world)
+        self.crowd = CROWD_IN if indoor else CROWD_OUT
+        self.cast = {k: CAST[k] for k in list(cast) + [c for c, _ in self.crowd]}
         self.scenes = []
         self.n = 0
 
@@ -72,6 +94,10 @@ class Story:
         return self
 
     def write(self):
+        busy = {a.get("id") for sc in self.scenes for a in sc["actors"]}
+        spots = [(c, p) for c, p in self.crowd if c not in busy]
+        for i, sc in enumerate(self.scenes):
+            sc["actors"] = sc["actors"] + crowd_for(spots, i, sc["text"], sc.get("fx", []), i == len(self.scenes) - 1)
         ep = {"title": self.title, "season": self.season, "time": self.time, "weather": self.weather,
               "base": "empty", "captionStyle": "word", "cast": self.cast, "world": self.world,
               "scenes": self.scenes, "words": None}
