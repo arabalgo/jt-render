@@ -1163,6 +1163,8 @@ function ktCrowd(T) {
     .forEach(([p, x, z, d]) => ktBow(p, T, x, z, Math.atan2(-x, KT_Z - z), d * 0.6));
   smP(tCop, T, -9.5, KT_Z + 3, 0.9, { expr: 'proud' }); smP(tShop, T, 9.5, KT_Z + 3, -0.9, { expr: 'proud' });
 }
+// John's face sits at about y 6.4 when he stands on the ground
+const ktFace = (az, D, fov, ly = 6.3) => { const p = jon.position; return rig(V(p.x + Math.sin(az) * D, ly + 0.4, p.z + Math.cos(az) * D), V(p.x, ly, p.z), fov); };
 const SHOTSKT = {
   // 1 HOOK: John's worried face up front, King Tank on his throne behind, the whole square bowing
   kt_hook: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T);
@@ -1171,7 +1173,7 @@ const SHOTSKT = {
   // 2 JOHN: close on his face, the throne soft behind him
   kt_john: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T);
     smJohn(T, -1.0, KT_Z + 21.5, 0.2, { expr: 'scared', talk: 1 });
-    return smBoth(smFace(jon, 0.22, 10.5, 34, 0.1)); },
+    return smBoth(ktFace(0.25, 7.5, 36)); },
   // 3 POINT: the king points one big paw at the royal pizza
   kt_point: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug', point: ease(clamp01(t / 0.35)) }); ktCrowd(T);
     smPut(KT.table, 5.5, KT_Z + 7, 0); smJohn(T, 6.5, KT_Z + 11, Math.PI + 0.9, { expr: 'worried' });
@@ -1179,8 +1181,9 @@ const SHOTSKT = {
   // 4 TASTE: John takes a bite, the king watches
   kt_taste: (t, T) => { ktSet(T); ktKing(T, { expr: t > 0.6 ? 'happy' : 'smug' }); ktCrowd(T);
     smPut(KT.table, 7.5, KT_Z + 8, 0); smJohn(T, 7.0, KT_Z + 11.2, 0.15, { expr: t > 0.5 ? 'happy' : 'worried', talk: 1 });
-    const m = smMouth(jon); KT.slice.visible = true; KT.slice.position.set(m.x + 0.9, m.y - 2.6 + 0.5 * Math.sin(Math.min(1, t / 0.4) * Math.PI / 2), m.z + 0.8); KT.slice.rotation.set(-0.2, 0, 0.45);
-    return smBoth(smFit([jon, KT.table], { az: 0.15, pad: 1.05, el: 5, fov: 42, ly: 5.2 })); },
+    const up = Math.sin(Math.min(1, t / 0.4) * Math.PI / 2); KT.slice.visible = true;
+    KT.slice.position.set(jon.position.x + 0.3, 5.1 + 0.8 * up, jon.position.z + 1.15); KT.slice.rotation.set(0, 0.15, -Math.PI / 2);
+    return smBoth(ktFace(0.3, 9, 40, 5.9)); },
 };
 Object.assign(SHOTS, SHOTSKT);
 
