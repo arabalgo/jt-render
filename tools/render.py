@@ -114,7 +114,8 @@ def main():
     cmd = [browser, "--headless=new", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check",
            "--autoplay-policy=no-user-gesture-required", "--ignore-gpu-blocklist", "--enable-gpu-rasterization",
            "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--window-size=1080,1920",
-           "--use-angle=swiftshader", "--enable-unsafe-swiftshader", url]  # this PC's old GPU freezes the 3D in headless mode
+           *os.environ.get("JT_GPU_FLAGS", "--use-angle=swiftshader --enable-unsafe-swiftshader").split(), url]
+    # default = software GL (this PC's old GPU freezes the 3D in headless mode); Colab GPU sets JT_GPU_FLAGS
     print(("Rendering the MP4" if a.mp4 else "Rendering a preview sheet") + " with headless Chrome…")
     proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     t0 = time.time()
