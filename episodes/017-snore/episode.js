@@ -895,7 +895,7 @@ window.EPISODE = {
    "text": "My dog's snore shakes the whole house!",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "orbit",
     "angle": 20
    },
@@ -953,7 +953,7 @@ window.EPISODE = {
    "text": "Mom's cups fell. Every single one.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "flyby",
     "angle": -20
    },
@@ -1080,7 +1080,7 @@ window.EPISODE = {
    "text": "Then the police arrived, sirens on.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "push",
     "angle": -20
    },
@@ -1176,7 +1176,7 @@ window.EPISODE = {
    "text": "The mayor shouted: evacuate the town!",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "push",
     "angle": 20
    },
@@ -1378,7 +1378,7 @@ window.EPISODE = {
    "text": "Only I stayed. With my secret weapon: a sock.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "push",
     "angle": 20
    },
@@ -1426,7 +1426,7 @@ window.EPISODE = {
    "text": "I put it on his nose.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "orbit",
     "angle": -20
    },
@@ -1596,7 +1596,7 @@ window.EPISODE = {
    "text": "Then Tank yawned in his sleep.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "push",
     "angle": 20
    },

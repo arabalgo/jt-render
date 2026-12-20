@@ -59,10 +59,10 @@ TANKB = [8, -8]   # Tank asleep in the house
 
 # 1 hook: the house shakes
 s.s("My dog's snore shakes the whole house!", "john", F(anim="panic", face="shock", at=[-12, 4], rot=0), F(anim="idle", at=TANKB, scale=3.8),
-    fx=["shake"], shot=("medium", "orbit"))
+    fx=["shake"], shot=("wide", "orbit"))
 # 2 Mom's cups
 s.s("Mom's cups fell. Every single one.", "john", F(anim="scared", face="shock", at=[-14, 6], rot=0), F(anim="idle", at=TANKB, scale=3.8),
-    actors=[{"id": "mom", "at": [-6, -8], "rot": 0, "anim": "panic", "face": "shock", "hold": "cup"}], fx=["shake"], shot=("medium", "flyby"))
+    actors=[{"id": "mom", "at": [-6, -8], "rot": 0, "anim": "panic", "face": "shock", "hold": "cup"}], fx=["shake"], shot=("wide", "flyby"))
 # 3 NEW EVENT: outside, neighbour in pyjamas, fountain waves
 s.s("The neighbour ran out in pajamas.", "john", F(anim="scared", face="shock", at=SQ(-10, 8), rot=0), F(anim="idle", hide=True),
     actors=[{"id": "neighbor", "at": SQ(14, 4), "to": SQ(-4, 12), "rot": -90, "anim": "run", "face": "shock"}] + crowd("panic", "shock")[:2],
@@ -70,20 +70,20 @@ s.s("The neighbour ran out in pajamas.", "john", F(anim="scared", face="shock", 
 # 4 police
 s.s("Then the police arrived, sirens on.", "john", F(anim="scared", face="shock", at=SQ(-8, 10), rot=0), F(anim="idle", hide=True),
     actors=[{"id": "cop", "at": SQ(14, 2), "rot": 90, "anim": "point", "face": "shock", "hold": "flashlight"}] + crowd("scared", "shock")[:3],
-    props=[{"type": "car", "at": SQ(24, -2), "rot": 90, "color": "#2c3e63"}], fx=["shake"], shot=("medium", "push"))
+    props=[{"type": "car", "at": SQ(24, -2), "rot": 90, "color": "#2c3e63"}], fx=["shake"], shot=("wide", "push"))
 # 5 mayor
 s.s("The mayor shouted: evacuate the town!", "john", F(anim="idle", face="shock", at=SQ(-8, 12), rot=0), F(anim="idle", hide=True),
     actors=[{"id": "judge", "at": SQ(2, 6), "rot": 0, "anim": "point", "face": "angry", "talk": True}] + crowd("scared", "shock")[:3],
-    fx=["shake"], shot=("medium", "push"))
+    fx=["shake"], shot=("wide", "push"))
 # 6 stampede
 s.s("The whole street ran away screaming.", "john", F(anim="run", face="scared", at=SQ(-10, 12), to=SQ(40, 12), rot=-90), F(anim="idle", hide=True),
     actors=crowd("run", "scared", to=50), shot=("wide", "track"))
 # 7 secret weapon: the sock
 s.s("Only I stayed. With my secret weapon: a sock.", "john", F(anim="point", face="determined", at=[-2, 0], rot=90, hold="gift"), F(anim="idle", at=TANKB, scale=3.8),
-    props=[{"type": "gift", "at": [-1, -1], "y": 3.4, "color": "#ffffff", "scale": 0.9}], fx=["shake"], shot=("medium", "push"))
+    props=[{"type": "gift", "at": [-1, -1], "y": 3.4, "color": "#ffffff", "scale": 0.9}], fx=["shake"], shot=("wide", "push"))
 # 8 sock on the nose
 s.s("I put it on his nose.", "john", F(anim="give", face="smug", at=[2, -4], rot=90), F(anim="idle", at=TANKB, scale=3.8),
-    props=[{"type": "gift", "at": [4.5, -6], "y": 3.6, "color": "#ffffff", "scale": 0.7}], shot=("medium", "orbit"))
+    props=[{"type": "gift", "at": [4.5, -6], "y": 3.6, "color": "#ffffff", "scale": 0.7}], shot=("wide", "orbit"))
 # 9 silence
 s.s("Silence. Perfect silence.", "john", F(anim="idle", face="smile", at=[-2, 0], rot=90), F(anim="idle", at=TANKB, scale=3.8),
     shot=("wide", "pull"))
@@ -92,7 +92,7 @@ s.s("The town cheered and came back.", "john", F(anim="cheer", face="laugh", at=
     actors=crowd("cheer", "laugh"), shot=("wide", "orbit"))
 # 11 the yawn
 s.s("Then Tank yawned in his sleep.", "john", F(anim="idle", face="nervous", at=[-2, 0], rot=90), F(anim="hop", at=TANKB, scale=3.9),
-    fx=["shake"], shot=("medium", "push"))
+    fx=["shake"], shot=("wide", "push"))
 # 12 punchline
 s.s("And everyone ran again. I ran first.", "john", F(anim="run", face="scared", at=SQ(-6, 12), to=SQ(60, 12), rot=-90), F(anim="idle", at=SQ(2, 4), scale=3.8),
     actors=crowd("run", "scared", to=40), fx=["shake"], hold=1.6, shot=("wide", "track"))

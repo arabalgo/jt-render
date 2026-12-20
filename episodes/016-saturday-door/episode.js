@@ -651,7 +651,7 @@ window.EPISODE = {
    "text": "My dog blocked the door. I was late!",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "push",
     "angle": 20
    },
@@ -769,7 +769,7 @@ window.EPISODE = {
    "text": "Then he dragged the whole couch over.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "orbit",
     "angle": 20
    },
@@ -854,7 +854,7 @@ window.EPISODE = {
    "text": "So I jumped out the window.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "flyby",
     "angle": -20
    },
@@ -900,7 +900,7 @@ window.EPISODE = {
    "text": "He was already waiting at the gate.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "orbit",
     "angle": 20
    },
@@ -1114,7 +1114,7 @@ window.EPISODE = {
    "text": "Tank sat beside me. Quietly.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "orbit",
     "angle": 20
    },
@@ -1158,7 +1158,7 @@ window.EPISODE = {
    "text": "He had been trying to tell me!",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "push",
     "angle": -20
    },
@@ -1275,7 +1275,7 @@ window.EPISODE = {
    "text": "He gave me my pillow.",
    "cam": {
     "target": "hero",
-    "shot": "medium",
+    "shot": "wide",
     "move": "push",
     "angle": -20
    },
