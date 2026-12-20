@@ -215,7 +215,7 @@ window.EPISODE = {
     },
     {
       "text": "Vroom!",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -338,7 +338,7 @@ window.EPISODE = {
     },
     {
       "text": "The inspector jumped onto the hood!",
-      "cam": { "target": "prop:0", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "tiltUp", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -483,7 +483,7 @@ window.EPISODE = {
     },
     {
       "text": "Tank honked at them.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "crash", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "crash", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -718,7 +718,7 @@ window.EPISODE = {
     },
     {
       "text": "It was made of a biscuit.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",

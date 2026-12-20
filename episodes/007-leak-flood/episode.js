@@ -287,7 +287,7 @@ window.EPISODE = {
     },
     {
       "text": "The sofa floated away.",
-      "cam": { "target": "prop:0", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "tiltUp", "angle": 20 },
       "actors": [
         {
           "id": "hero",

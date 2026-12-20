@@ -378,7 +378,7 @@ window.EPISODE = {
     },
     {
       "text": "Clang!",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -619,7 +619,7 @@ window.EPISODE = {
     },
     {
       "text": "Clang!",
-      "cam": { "target": "prop:0", "shot": "close", "move": "crash", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "crash", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -851,7 +851,7 @@ window.EPISODE = {
     },
     {
       "text": "Clang!",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -967,7 +967,7 @@ window.EPISODE = {
     },
     {
       "text": "Then Tank lifted every weight with one paw.",
-      "cam": { "target": "prop:0", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "tiltUp", "angle": 20 },
       "actors": [
         {
           "id": "hero",

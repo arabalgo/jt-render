@@ -176,7 +176,7 @@ window.EPISODE = {
     },
     {
       "text": "Then he blew bubbles in the bathtub.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -325,7 +325,7 @@ window.EPISODE = {
     },
     {
       "text": "Tank went completely still.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "crash", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "crash", "angle": 20 },
       "actors": [
         {
           "id": "hero",

@@ -865,7 +865,7 @@ window.EPISODE = {
     },
     {
       "text": "Only his tail and a slice.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",

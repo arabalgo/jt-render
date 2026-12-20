@@ -302,7 +302,7 @@ window.EPISODE = {
     },
     {
       "text": "Tank wasn't scared.",
-      "cam": { "target": "prop:0", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "tiltUp", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -378,7 +378,7 @@ window.EPISODE = {
     },
     {
       "text": "He swam through the air and bit the cake!",
-      "cam": { "target": "prop:0", "shot": "close", "move": "crash", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "crash", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -547,7 +547,7 @@ window.EPISODE = {
     },
     {
       "text": "Tank kept chasing the last slice.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -636,7 +636,7 @@ window.EPISODE = {
     },
     {
       "text": "We all landed on his belly.",
-      "cam": { "target": "prop:0", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "tiltUp", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -711,7 +711,7 @@ window.EPISODE = {
     },
     {
       "text": "He gave me one crumb.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "crash", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "crash", "angle": 20 },
       "actors": [
         {
           "id": "hero",

@@ -82,6 +82,7 @@ class Story:
         tgt = "prop:0" if focus == "tank" else "hero"
         if tank is None and focus == "tank": tgt = "hero"
         size, move = SHOTS[self.n % len(SHOTS)] if not shot else shot
+        if tgt == "prop:0" and size in ("close", "low"): size = "medium"   # close on big Tank = only his collar
         c = cam or {"target": tgt, "shot": size, "move": move, "angle": 20 if self.n % 2 == 0 else -20}
         acts = ([hero] if hero else []) + list(actors)
         for a in acts:

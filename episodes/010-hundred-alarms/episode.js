@@ -267,7 +267,7 @@ window.EPISODE = {
     },
     {
       "text": "Tank swallowed one.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -362,7 +362,7 @@ window.EPISODE = {
     },
     {
       "text": "Then he carried a bag full of clocks.",
-      "cam": { "target": "prop:0", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "tiltUp", "angle": 20 },
       "actors": [
         {
           "id": "hero",
@@ -609,7 +609,7 @@ window.EPISODE = {
     },
     {
       "text": "Then Tank took out one tiny bell and rang it in my ear.",
-      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "cam": { "target": "prop:0", "shot": "medium", "move": "push", "angle": 20 },
       "actors": [
         {
           "id": "hero",
