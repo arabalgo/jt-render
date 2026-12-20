@@ -1,0 +1,5 @@
+*.mp4
+*.frozen-bad
+__pycache__/
+*.log
+

@@ -1,0 +1,503 @@
+window.EPISODE = {
+  "title": "Pizza Guy",
+  "season": "summer",
+  "time": "day",
+  "weather": "clear",
+  "base": "empty",
+  "captionStyle": "word",
+  "cast": {
+    "guy": {
+      "name": "Pizza guy",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#d9381e", "pattern": "plain", "style": "tee", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#333333", "shoe": "#222222" },
+      "hair": { "style": "buzz", "color": "#222222" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "dots" }
+    },
+    "neighbor": {
+      "name": "Neighbor",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#e0a030", "pattern": "plain", "style": "jacket", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#3b4a5a", "shoe": "#222222" },
+      "hair": { "style": "buzz", "color": "#9a9a9a" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "glasses" }
+    }
+  },
+  "world": [
+    {
+      "type": "ground",
+      "at": [0, 0],
+      "size": [300, 300],
+      "kind": "grass"
+    },
+    {
+      "type": "ground",
+      "at": [0, 14],
+      "size": [60, 8],
+      "kind": "concrete",
+      "layer": 2
+    },
+    {
+      "type": "house",
+      "at": [0, -26],
+      "w": 34,
+      "d": 18,
+      "h": 16,
+      "color": "#f2e2c4"
+    },
+    {
+      "type": "fence",
+      "at": [0, 22],
+      "length": 70
+    },
+    {
+      "type": "tree",
+      "at": [-30, -8],
+      "h": 24
+    },
+    {
+      "type": "tree",
+      "at": [32, -6],
+      "h": 22
+    },
+    {
+      "type": "flowers",
+      "at": [-14, 12],
+      "size": [6, 6]
+    },
+    {
+      "type": "flowers",
+      "at": [16, 12],
+      "size": [6, 6]
+    },
+    {
+      "type": "building",
+      "at": [-70, -70],
+      "h": 22,
+      "w": 30,
+      "d": 20
+    },
+    {
+      "type": "table",
+      "at": [6, 10]
+    }
+  ],
+  "scenes": [
+    {
+      "text": "I ordered one pizza… and the delivery guy never stopped coming!",
+      "cam": { "target": "hero", "shot": "wide", "move": "orbit", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 6],
+          "rot": 0,
+          "anim": "point",
+          "face": "shock"
+        },
+        {
+          "id": "guy",
+          "at": [4, 4],
+          "rot": -90,
+          "anim": "wave",
+          "face": "smile"
+        }
+      ],
+      "props": [
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 1
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 3
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 5
+        }
+      ],
+      "transition": "whip"
+    },
+    {
+      "text": "The doorbell rang.",
+      "cam": { "target": "hero", "shot": "medium", "move": "flyby", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 6],
+          "rot": 0,
+          "anim": "shrug",
+          "face": "nervous"
+        }
+      ],
+      "props": [
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 1
+        }
+      ]
+    },
+    {
+      "text": "Two more boxes!",
+      "cam": { "target": "hero", "shot": "close", "move": "push", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock",
+          "hold": "gift"
+        },
+        {
+          "id": "guy",
+          "at": [3, 4],
+          "rot": -90,
+          "anim": "give",
+          "face": "smile",
+          "hold": "gift"
+        }
+      ],
+      "props": [
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 1
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 3
+        }
+      ]
+    },
+    {
+      "text": "The doorbell rang again.",
+      "cam": { "target": "hero", "shot": "medium", "move": "orbit", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 6],
+          "rot": 0,
+          "anim": "facepalm",
+          "face": "sad"
+        }
+      ],
+      "props": [
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 1
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 3
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 5
+        }
+      ]
+    },
+    {
+      "text": "Boxes filled the house!",
+      "cam": { "target": "hero", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 6],
+          "rot": 0,
+          "anim": "cower",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "gift",
+          "at": [-6, 8],
+          "y": 1
+        },
+        {
+          "type": "gift",
+          "at": [-6, 8],
+          "y": 3
+        },
+        {
+          "type": "gift",
+          "at": [-6, 8],
+          "y": 5
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 1
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 3
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 5
+        },
+        {
+          "type": "gift",
+          "at": [6, 8],
+          "y": 1
+        },
+        {
+          "type": "gift",
+          "at": [6, 8],
+          "y": 3
+        },
+        {
+          "type": "gift",
+          "at": [6, 8],
+          "y": 5
+        }
+      ]
+    },
+    {
+      "text": "The neighbors joined the party.",
+      "cam": { "target": "hero", "shot": "medium", "move": "pull", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 6],
+          "rot": 0,
+          "anim": "cheer",
+          "face": "happy"
+        },
+        {
+          "id": "neighbor",
+          "at": [4, 6],
+          "rot": -90,
+          "anim": "cheer",
+          "face": "happy"
+        },
+        {
+          "id": "kid1",
+          "at": [12, 6],
+          "rot": -90,
+          "anim": "cheer",
+          "face": "happy"
+        }
+      ],
+      "props": [
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 1
+        },
+        {
+          "type": "gift",
+          "at": [0, 8],
+          "y": 3
+        }
+      ]
+    },
+    {
+      "text": "Then a truck backed up with a thousand boxes.",
+      "cam": { "target": "hero", "shot": "close", "move": "crash", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 6],
+          "rot": 0,
+          "anim": "panic",
+          "face": "scared"
+        }
+      ],
+      "props": [
+        {
+          "type": "car",
+          "at": [14, 6],
+          "rot": 90,
+          "color": "#d9381e"
+        }
+      ],
+      "fx": [
+        "shake"
+      ]
+    },
+    {
+      "text": "I found my phone on the table.",
+      "cam": { "target": "hero", "shot": "high", "move": "orbit", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [2, 8],
+          "rot": 0,
+          "anim": "point",
+          "face": "shock",
+          "hold": "phone"
+        }
+      ],
+      "props": []
+    },
+    {
+      "text": "There was a paw print on the screen.",
+      "cam": { "target": "hero", "shot": "close", "move": "push" },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [2, 8],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock",
+          "hold": "phone"
+        }
+      ],
+      "props": []
+    },
+    {
+      "text": "Tank peeked out from under the boxes.",
+      "cam": { "target": "prop:0", "shot": "medium", "move": "flyby", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-6, 8],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 8],
+          "scale": 2.18,
+          "anim": "idle",
+          "color": "#b06a3b",
+          "y": 0
+        },
+        {
+          "type": "gift",
+          "at": [6, 8],
+          "y": 4
+        },
+        {
+          "type": "gift",
+          "at": [4, 8],
+          "y": 2
+        }
+      ]
+    },
+    {
+      "text": "Only his tail and a slice.",
+      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-6, 8],
+          "rot": 0,
+          "anim": "facepalm",
+          "face": "smile"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 8],
+          "scale": 2.18,
+          "anim": "hop",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "gift",
+          "at": [6, 8],
+          "y": 5
+        },
+        {
+          "type": "gift",
+          "at": [4, 8],
+          "y": 2
+        }
+      ],
+      "hold": 1.3
+    }
+  ],
+  "audioOffset": 0,
+  "audio": "voice.mp3",
+  "words": [
+    {"w": "I", "s": 0.04, "e": 0.214},
+    {"w": "ordered", "s": 0.214, "e": 0.644},
+    {"w": "one", "s": 0.644, "e": 0.818},
+    {"w": "pizza…", "s": 0.818, "e": 1.12},
+    {"w": "and", "s": 1.68, "e": 1.838},
+    {"w": "the", "s": 1.838, "e": 1.996},
+    {"w": "delivery", "s": 1.996, "e": 2.506},
+    {"w": "guy", "s": 2.506, "e": 2.664},
+    {"w": "never", "s": 2.664, "e": 2.939},
+    {"w": "stopped", "s": 2.939, "e": 3.215},
+    {"w": "coming!", "s": 3.215, "e": 3.49},
+    {"w": "The", "s": 4.55, "e": 4.775},
+    {"w": "doorbell", "s": 4.775, "e": 5.165},
+    {"w": "rang.", "s": 5.165, "e": 5.39},
+    {"w": "Two", "s": 5.92, "e": 6.195},
+    {"w": "more", "s": 6.195, "e": 6.471},
+    {"w": "boxes!", "s": 6.471, "e": 6.95},
+    {"w": "The", "s": 7.25, "e": 7.454},
+    {"w": "doorbell", "s": 7.454, "e": 7.81},
+    {"w": "rang", "s": 7.81, "e": 8.014},
+    {"w": "again.", "s": 8.014, "e": 8.37},
+    {"w": "Boxes", "s": 8.86, "e": 9.292},
+    {"w": "filled", "s": 9.292, "e": 9.724},
+    {"w": "the", "s": 9.724, "e": 9.972},
+    {"w": "house!", "s": 9.972, "e": 10.22},
+    {"w": "The", "s": 10.77, "e": 10.944},
+    {"w": "neighbors", "s": 10.944, "e": 11.248},
+    {"w": "joined", "s": 11.248, "e": 11.552},
+    {"w": "the", "s": 11.552, "e": 11.726},
+    {"w": "party.", "s": 11.726, "e": 12.03},
+    {"w": "Then", "s": 12.53, "e": 12.72},
+    {"w": "a", "s": 12.72, "e": 12.91},
+    {"w": "truck", "s": 12.91, "e": 13.099},
+    {"w": "backed", "s": 13.099, "e": 13.43},
+    {"w": "up", "s": 13.43, "e": 13.62},
+    {"w": "with", "s": 13.62, "e": 13.809},
+    {"w": "a", "s": 13.809, "e": 13.999},
+    {"w": "thousand", "s": 13.999, "e": 14.33},
+    {"w": "boxes.", "s": 14.33, "e": 14.66},
+    {"w": "I", "s": 15.56, "e": 15.741},
+    {"w": "found", "s": 15.741, "e": 15.922},
+    {"w": "my", "s": 15.922, "e": 16.103},
+    {"w": "phone", "s": 16.103, "e": 16.283},
+    {"w": "on", "s": 16.283, "e": 16.464},
+    {"w": "the", "s": 16.464, "e": 16.645},
+    {"w": "table.", "s": 16.645, "e": 16.96},
+    {"w": "There", "s": 17.49, "e": 17.67},
+    {"w": "was", "s": 17.67, "e": 17.85},
+    {"w": "a", "s": 17.85, "e": 18.03},
+    {"w": "paw", "s": 18.03, "e": 18.21},
+    {"w": "print", "s": 18.21, "e": 18.39},
+    {"w": "on", "s": 18.39, "e": 18.57},
+    {"w": "the", "s": 18.57, "e": 18.75},
+    {"w": "screen.", "s": 18.75, "e": 18.93},
+    {"w": "Tank", "s": 19.93, "e": 20.112},
+    {"w": "peeked", "s": 20.112, "e": 20.429},
+    {"w": "out", "s": 20.429, "e": 20.611},
+    {"w": "from", "s": 20.611, "e": 20.794},
+    {"w": "under", "s": 20.794, "e": 21.111},
+    {"w": "the", "s": 21.111, "e": 21.293},
+    {"w": "boxes.", "s": 21.293, "e": 21.61},
+    {"w": "Only", "s": 22.38, "e": 22.778},
+    {"w": "his", "s": 22.778, "e": 23.006},
+    {"w": "tail", "s": 23.006, "e": 23.235},
+    {"w": "and", "s": 23.235, "e": 23.463},
+    {"w": "a", "s": 23.463, "e": 23.692},
+    {"w": "slice.", "s": 23.692, "e": 23.92}
+  ]
+};

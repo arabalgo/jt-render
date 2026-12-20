@@ -1,0 +1,45 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "episode folders, comma separated (empty = all)"
+        required: false
+        default: ""
+  push:
+    paths: ["episodes/**/episode.js", "index.html", "character.js"]
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      eps: ${{ steps.l.outputs.eps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          if [ -n "${{ github.event.inputs.episodes }}" ]; then
+            python3 -c "import json,sys;print('eps='+json.dumps([e.strip() for e in sys.argv[1].split(',') if e.strip()]))" "${{ github.event.inputs.episodes }}" >> $GITHUB_OUTPUT
+          else
+            python3 -c "import json,os;print('eps='+json.dumps(sorted(d for d in os.listdir('episodes') if os.path.isfile(os.path.join('episodes',d,'voice.mp3')))))" >> $GITHUB_OUTPUT
+          fi
+
+  render:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJson(needs.list.outputs.eps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render MP4
+        run: |
+          export CHROME_PATH=$(which google-chrome || which google-chrome-stable)
+          python3 -u tools/render.py . episodes/${{ matrix.ep }} --mp4 --timeout 17000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.ep }}
+          path: episodes/${{ matrix.ep }}/*.mp4
+          retention-days: 30

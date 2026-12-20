@@ -1,0 +1,580 @@
+window.EPISODE = {
+  "title": "Pun Weights",
+  "season": "summer",
+  "time": "day",
+  "weather": "clear",
+  "base": "empty",
+  "captionStyle": "word",
+  "cast": {  },
+  "world": [
+    {
+      "type": "ground",
+      "at": [0, 0],
+      "size": [300, 300],
+      "kind": "grass"
+    },
+    {
+      "type": "ground",
+      "at": [0, 14],
+      "size": [60, 8],
+      "kind": "concrete",
+      "layer": 2
+    },
+    {
+      "type": "house",
+      "at": [0, -26],
+      "w": 34,
+      "d": 18,
+      "h": 16,
+      "color": "#f2e2c4"
+    },
+    {
+      "type": "fence",
+      "at": [0, 22],
+      "length": 70
+    },
+    {
+      "type": "tree",
+      "at": [-30, -8],
+      "h": 24
+    },
+    {
+      "type": "tree",
+      "at": [32, -6],
+      "h": 22
+    },
+    {
+      "type": "flowers",
+      "at": [-14, 12],
+      "size": [6, 6]
+    },
+    {
+      "type": "flowers",
+      "at": [16, 12],
+      "size": [6, 6]
+    },
+    {
+      "type": "building",
+      "at": [-70, -70],
+      "h": 22,
+      "w": 30,
+      "d": 20
+    },
+    {
+      "type": "crate",
+      "at": [-12, -4],
+      "h": 3,
+      "color": "#444444"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "Every bad joke I tell makes my dog heavier!",
+      "cam": { "target": "hero", "shot": "wide", "move": "orbit", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "point",
+          "face": "smug",
+          "hold": "book"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.31,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "wall",
+          "at": [4, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        },
+        {
+          "type": "wall",
+          "at": [7, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ],
+      "transition": "whip"
+    },
+    {
+      "text": "I told one pun.",
+      "cam": { "target": "hero", "shot": "medium", "move": "flyby", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "talk",
+          "face": "smug",
+          "talk": true,
+          "hold": "book"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.31,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "Clang!",
+      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "idle",
+          "face": "smug"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.31,
+          "anim": "hop",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "y": 8,
+          "toY": 3,
+          "anim": "fall",
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ],
+      "fx": [
+        "shake"
+      ]
+    },
+    {
+      "text": "A weight fell on Tank.",
+      "cam": { "target": "prop:0", "shot": "medium", "move": "orbit", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.18,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ]
+    },
+    {
+      "text": "I tried to stop.",
+      "cam": { "target": "hero", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "idle",
+          "face": "nervous",
+          "hold": "book"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.18,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ]
+    },
+    {
+      "text": "But another pun slipped out.",
+      "cam": { "target": "hero", "shot": "medium", "move": "pull", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "talk",
+          "face": "shock",
+          "talk": true,
+          "hold": "book"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.18,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ]
+    },
+    {
+      "text": "Clang!",
+      "cam": { "target": "prop:0", "shot": "close", "move": "crash", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.04,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "y": 9,
+          "toY": 5,
+          "anim": "fall",
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ],
+      "fx": [
+        "shake"
+      ]
+    },
+    {
+      "text": "His legs sank into the floor.",
+      "cam": { "target": "prop:0", "shot": "high", "move": "orbit", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "idle",
+          "face": "scared"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 1.84,
+          "anim": "idle",
+          "color": "#b06a3b",
+          "y": -0.6
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ]
+    },
+    {
+      "text": "I covered my mouth.",
+      "cam": { "target": "hero", "shot": "wide", "move": "orbit", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "facepalm",
+          "face": "scared"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 1.84,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "Too late.",
+      "cam": { "target": "hero", "shot": "medium", "move": "flyby", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "headShake",
+          "face": "sad"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 1.84,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "Clang!",
+      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "cower",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 1.7,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ],
+      "fx": [
+        "shake"
+      ]
+    },
+    {
+      "text": "The floor cracked!",
+      "cam": { "target": "hero", "shot": "medium", "move": "orbit", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "panic",
+          "face": "scared"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 1.7,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ],
+      "fx": [
+        "shake",
+        "rumble"
+      ]
+    },
+    {
+      "text": "Then Tank lifted every weight with one paw.",
+      "cam": { "target": "prop:0", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "shrug",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.58,
+          "anim": "hop",
+          "color": "#b06a3b",
+          "y": 0.4
+        },
+        {
+          "type": "wall",
+          "at": [6, 3],
+          "size": [1.92, 2.4, 1.92],
+          "kind": "concrete",
+          "color": "#3a3a3a"
+        }
+      ]
+    },
+    {
+      "text": "He stared at me.",
+      "cam": { "target": "prop:0", "shot": "medium", "move": "pull", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "idle",
+          "face": "scared"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.58,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "And dropped one on my joke book.",
+      "cam": { "target": "hero", "shot": "close", "move": "crash", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-4, 5],
+          "rot": 0,
+          "anim": "facepalm",
+          "face": "sad",
+          "hold": "book"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 3],
+          "scale": 2.58,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ],
+      "fx": [
+        "shake"
+      ],
+      "hold": 1.3
+    }
+  ],
+  "audioOffset": 0,
+  "audio": "voice.mp3",
+  "words": [
+    {"w": "Every", "s": 0.05, "e": 0.494},
+    {"w": "bad", "s": 0.494, "e": 0.673},
+    {"w": "joke", "s": 0.673, "e": 0.852},
+    {"w": "I", "s": 0.852, "e": 1.031},
+    {"w": "tell", "s": 1.031, "e": 1.209},
+    {"w": "makes", "s": 1.209, "e": 1.521},
+    {"w": "my", "s": 1.521, "e": 1.7},
+    {"w": "dog", "s": 1.7, "e": 1.879},
+    {"w": "heavier!", "s": 1.879, "e": 2.19},
+    {"w": "I", "s": 2.51, "e": 2.727},
+    {"w": "told", "s": 2.727, "e": 2.945},
+    {"w": "one", "s": 2.945, "e": 3.162},
+    {"w": "pun.", "s": 3.162, "e": 3.38},
+    {"w": "Clang!", "s": 3.71, "e": 4.12},
+    {"w": "A", "s": 5.03, "e": 5.254},
+    {"w": "weight", "s": 5.254, "e": 5.478},
+    {"w": "fell", "s": 5.478, "e": 5.702},
+    {"w": "on", "s": 5.702, "e": 5.926},
+    {"w": "Tank.", "s": 5.926, "e": 6.15},
+    {"w": "I", "s": 6.39, "e": 6.603},
+    {"w": "tried", "s": 6.603, "e": 6.815},
+    {"w": "to", "s": 6.815, "e": 7.028},
+    {"w": "stop.", "s": 7.028, "e": 7.24},
+    {"w": "But", "s": 7.72, "e": 7.885},
+    {"w": "another", "s": 7.885, "e": 8.294},
+    {"w": "pun", "s": 8.294, "e": 8.458},
+    {"w": "slipped", "s": 8.458, "e": 8.745},
+    {"w": "out.", "s": 8.745, "e": 8.91},
+    {"w": "Clang!", "s": 9.17, "e": 9.61},
+    {"w": "His", "s": 10.27, "e": 10.5},
+    {"w": "legs", "s": 10.5, "e": 10.73},
+    {"w": "sank", "s": 10.73, "e": 10.96},
+    {"w": "into", "s": 10.96, "e": 11.36},
+    {"w": "the", "s": 11.36, "e": 11.59},
+    {"w": "floor.", "s": 11.59, "e": 11.82},
+    {"w": "I", "s": 12.41, "e": 12.578},
+    {"w": "covered", "s": 12.578, "e": 12.994},
+    {"w": "my", "s": 12.994, "e": 13.162},
+    {"w": "mouth.", "s": 13.162, "e": 13.33},
+    {"w": "Too", "s": 14.09, "e": 14.33},
+    {"w": "late.", "s": 14.33, "e": 14.57},
+    {"w": "Clang!", "s": 15.41, "e": 15.89},
+    {"w": "The", "s": 16.67, "e": 16.916},
+    {"w": "floor", "s": 16.916, "e": 17.162},
+    {"w": "cracked!", "s": 17.162, "e": 17.59},
+    {"w": "Then", "s": 18.49, "e": 18.708},
+    {"w": "Tank", "s": 18.708, "e": 18.926},
+    {"w": "lifted", "s": 18.926, "e": 19.306},
+    {"w": "every", "s": 19.306, "e": 19.847},
+    {"w": "weight", "s": 19.847, "e": 20.066},
+    {"w": "with", "s": 20.066, "e": 20.284},
+    {"w": "one", "s": 20.284, "e": 20.502},
+    {"w": "paw.", "s": 20.502, "e": 20.72},
+    {"w": "He", "s": 21.53, "e": 21.686},
+    {"w": "stared", "s": 21.686, "e": 21.958},
+    {"w": "at", "s": 21.958, "e": 22.114},
+    {"w": "me.", "s": 22.114, "e": 22.27},
+    {"w": "And", "s": 22.67, "e": 22.868},
+    {"w": "dropped", "s": 22.868, "e": 23.212},
+    {"w": "one", "s": 23.212, "e": 23.409},
+    {"w": "on", "s": 23.409, "e": 23.607},
+    {"w": "my", "s": 23.607, "e": 23.805},
+    {"w": "joke", "s": 23.805, "e": 24.002},
+    {"w": "book.", "s": 24.002, "e": 24.2}
+  ]
+};

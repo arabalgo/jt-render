@@ -1,0 +1,456 @@
+window.EPISODE = {
+  "title": "Haircut",
+  "season": "summer",
+  "time": "day",
+  "weather": "clear",
+  "base": "empty",
+  "captionStyle": "word",
+  "cast": {
+    "neighbor": {
+      "name": "Neighbor",
+      "skin": "#f0c29a",
+      "tall": false,
+      "shirt": { "color": "#e0a030", "pattern": "plain", "style": "jacket", "tie": "#c0392b", "tee": "#ffffff" },
+      "pants": { "color": "#3b4a5a", "shoe": "#222222" },
+      "hair": { "style": "buzz", "color": "#9a9a9a" },
+      "hat": { "style": "none" },
+      "face": { "eyes": "glasses" }
+    }
+  },
+  "world": [
+    {
+      "type": "ground",
+      "at": [0, 0],
+      "size": [300, 300],
+      "kind": "grass"
+    },
+    {
+      "type": "ground",
+      "at": [0, 14],
+      "size": [60, 8],
+      "kind": "concrete",
+      "layer": 2
+    },
+    {
+      "type": "house",
+      "at": [0, -26],
+      "w": 34,
+      "d": 18,
+      "h": 16,
+      "color": "#f2e2c4"
+    },
+    {
+      "type": "fence",
+      "at": [0, 22],
+      "length": 70
+    },
+    {
+      "type": "tree",
+      "at": [-30, -8],
+      "h": 24
+    },
+    {
+      "type": "tree",
+      "at": [32, -6],
+      "h": 22
+    },
+    {
+      "type": "flowers",
+      "at": [-14, 12],
+      "size": [6, 6]
+    },
+    {
+      "type": "flowers",
+      "at": [16, 12],
+      "size": [6, 6]
+    },
+    {
+      "type": "building",
+      "at": [-70, -70],
+      "h": 22,
+      "w": 30,
+      "d": 20
+    },
+    {
+      "type": "bench",
+      "at": [0, 8]
+    }
+  ],
+  "scenes": [
+    {
+      "text": "I let my dog cut my hair.",
+      "cam": { "target": "hero", "shot": "wide", "move": "orbit", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "nervous"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 4],
+          "scale": 2.31,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ],
+      "transition": "whip"
+    },
+    {
+      "text": "Never again!",
+      "cam": { "target": "hero", "shot": "medium", "move": "flyby", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "panic",
+          "face": "scared"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 4],
+          "scale": 2.31,
+          "anim": "hop",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "First snip!",
+      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [2, 6],
+          "scale": 2.45,
+          "anim": "hop",
+          "color": "#b06a3b"
+        }
+      ],
+      "fx": [
+        "shake"
+      ]
+    },
+    {
+      "text": "My hair exploded into the air.",
+      "cam": { "target": "hero", "shot": "medium", "move": "orbit", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "panic",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 4],
+          "scale": 2.31,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "orb",
+          "at": [-2, 6],
+          "y": 6,
+          "toY": 13,
+          "anim": "rise",
+          "color": "#8a5a34"
+        }
+      ]
+    },
+    {
+      "text": "Second snip!",
+      "cam": { "target": "prop:0", "shot": "low", "move": "tiltUp", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "scared"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [2, 6],
+          "scale": 2.45,
+          "anim": "hop",
+          "color": "#b06a3b"
+        }
+      ],
+      "fx": [
+        "shake"
+      ]
+    },
+    {
+      "text": "It grew into a tower.",
+      "cam": { "target": "hero", "shot": "medium", "move": "pull", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "lookUp",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 4],
+          "scale": 2.31,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "wall",
+          "at": [-2, 6],
+          "size": [2, 9, 2],
+          "kind": "dirt",
+          "color": "#8a5a34",
+          "y": 4
+        }
+      ]
+    },
+    {
+      "text": "A bird built a nest on my head!",
+      "cam": { "target": "hero", "shot": "close", "move": "crash", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 4],
+          "scale": 2.31,
+          "anim": "idle",
+          "color": "#b06a3b"
+        },
+        {
+          "type": "orb",
+          "at": [-2, 6],
+          "y": 11,
+          "anim": "float",
+          "color": "#5b8def"
+        }
+      ]
+    },
+    {
+      "text": "The neighbors lined up for the same haircut.",
+      "cam": { "target": "prop:0", "shot": "high", "move": "orbit", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-14, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock"
+        },
+        {
+          "id": "neighbor",
+          "at": [14, 6],
+          "rot": -90,
+          "anim": "wave",
+          "face": "happy"
+        },
+        {
+          "id": "kid1",
+          "at": [20, 6],
+          "rot": -90,
+          "anim": "cheer",
+          "face": "happy"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 4],
+          "scale": 2.45,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "I looked in the mirror.",
+      "cam": { "target": "hero", "shot": "wide", "move": "orbit", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 4],
+          "scale": 2.31,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "I froze.",
+      "cam": { "target": "hero", "shot": "medium", "move": "flyby", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-2, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock",
+          "frozen": true
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [6, 4],
+          "scale": 2.31,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "Then Tank held up a mirror and a bone shaped price card.",
+      "cam": { "target": "prop:0", "shot": "close", "move": "push", "angle": 20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-6, 6],
+          "rot": 0,
+          "anim": "idle",
+          "face": "shock"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [4, 4],
+          "scale": 2.58,
+          "anim": "hop",
+          "color": "#b06a3b"
+        }
+      ]
+    },
+    {
+      "text": "And winked.",
+      "cam": { "target": "prop:0", "shot": "medium", "move": "orbit", "angle": -20 },
+      "actors": [
+        {
+          "id": "hero",
+          "at": [-6, 6],
+          "rot": 0,
+          "anim": "facepalm",
+          "face": "sad"
+        }
+      ],
+      "props": [
+        {
+          "type": "dog",
+          "at": [4, 4],
+          "scale": 2.65,
+          "anim": "idle",
+          "color": "#b06a3b"
+        }
+      ],
+      "hold": 1.4
+    }
+  ],
+  "audioOffset": 0,
+  "audio": "voice.mp3",
+  "words": [
+    {"w": "I", "s": 0.06, "e": 0.259},
+    {"w": "let", "s": 0.259, "e": 0.457},
+    {"w": "my", "s": 0.457, "e": 0.656},
+    {"w": "dog", "s": 0.656, "e": 0.854},
+    {"w": "cut", "s": 0.854, "e": 1.053},
+    {"w": "my", "s": 1.053, "e": 1.251},
+    {"w": "hair.", "s": 1.251, "e": 1.45},
+    {"w": "Never", "s": 1.89, "e": 2.28},
+    {"w": "again!", "s": 2.28, "e": 2.67},
+    {"w": "First", "s": 3.29, "e": 3.76},
+    {"w": "snip!", "s": 3.76, "e": 4.23},
+    {"w": "My", "s": 5.06, "e": 5.281},
+    {"w": "hair", "s": 5.281, "e": 5.503},
+    {"w": "exploded", "s": 5.503, "e": 6.052},
+    {"w": "into", "s": 6.052, "e": 6.437},
+    {"w": "the", "s": 6.437, "e": 6.659},
+    {"w": "air.", "s": 6.659, "e": 6.88},
+    {"w": "Second", "s": 7.56, "e": 8.157},
+    {"w": "snip!", "s": 8.157, "e": 8.5},
+    {"w": "It", "s": 9.38, "e": 9.571},
+    {"w": "grew", "s": 9.571, "e": 9.763},
+    {"w": "into", "s": 9.763, "e": 10.096},
+    {"w": "a", "s": 10.096, "e": 10.287},
+    {"w": "tower.", "s": 10.287, "e": 10.62},
+    {"w": "A", "s": 11.07, "e": 11.269},
+    {"w": "bird", "s": 11.269, "e": 11.468},
+    {"w": "built", "s": 11.468, "e": 11.666},
+    {"w": "a", "s": 11.666, "e": 11.865},
+    {"w": "nest", "s": 11.865, "e": 12.064},
+    {"w": "on", "s": 12.064, "e": 12.263},
+    {"w": "my", "s": 12.263, "e": 12.461},
+    {"w": "head!", "s": 12.461, "e": 12.66},
+    {"w": "The", "s": 13.46, "e": 13.636},
+    {"w": "neighbors", "s": 13.636, "e": 13.943},
+    {"w": "lined", "s": 13.943, "e": 14.249},
+    {"w": "up", "s": 14.249, "e": 14.425},
+    {"w": "for", "s": 14.425, "e": 14.601},
+    {"w": "the", "s": 14.601, "e": 14.777},
+    {"w": "same", "s": 14.777, "e": 14.953},
+    {"w": "haircut.", "s": 14.953, "e": 15.26},
+    {"w": "I", "s": 16.02, "e": 16.153},
+    {"w": "looked", "s": 16.153, "e": 16.384},
+    {"w": "in", "s": 16.384, "e": 16.516},
+    {"w": "the", "s": 16.516, "e": 16.649},
+    {"w": "mirror.", "s": 16.649, "e": 16.88},
+    {"w": "I", "s": 17.64, "e": 17.965},
+    {"w": "froze.", "s": 17.965, "e": 18.29},
+    {"w": "Then", "s": 19.04, "e": 19.245},
+    {"w": "Tank", "s": 19.245, "e": 19.449},
+    {"w": "held", "s": 19.449, "e": 19.654},
+    {"w": "up", "s": 19.654, "e": 19.859},
+    {"w": "a", "s": 19.859, "e": 20.064},
+    {"w": "mirror", "s": 20.064, "e": 20.42},
+    {"w": "and", "s": 20.42, "e": 20.625},
+    {"w": "a", "s": 20.625, "e": 20.829},
+    {"w": "bone", "s": 20.829, "e": 21.034},
+    {"w": "shaped", "s": 21.034, "e": 21.391},
+    {"w": "price", "s": 21.391, "e": 21.595},
+    {"w": "card.", "s": 21.595, "e": 21.8},
+    {"w": "And", "s": 22.85, "e": 23.051},
+    {"w": "winked.", "s": 23.051, "e": 23.4}
+  ]
+};
