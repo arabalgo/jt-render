@@ -1,0 +1,9 @@
+{
+ "duration": 5.65,
+ "lines": [
+  {"i": 1, "shot": "kt_hook", "fx": null, "start": 0.0, "end": 1.55, "parts": [{"kind": "wide", "start": 0.0, "end": 1.55}]},
+  {"i": 2, "shot": "kt_john", "fx": null, "start": 1.55, "end": 2.8, "parts": [{"kind": "close", "start": 1.55, "end": 2.8}]},
+  {"i": 3, "shot": "kt_point", "fx": null, "start": 2.8, "end": 4.5, "parts": [{"kind": "wide", "start": 2.8, "end": 4.5}]},
+  {"i": 4, "shot": "kt_taste", "fx": null, "start": 4.5, "end": 5.65, "parts": [{"kind": "close", "start": 4.5, "end": 5.65}]}
+ ]
+}
