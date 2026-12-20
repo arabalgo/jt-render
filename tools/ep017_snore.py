@@ -15,9 +15,20 @@ world = room(extra=shift(town, OX) + [
     {"type": "ground", "at": [OX, -4], "size": [90, 40], "kind": "concrete", "layer": 3},
     {"type": "pool", "at": [OX, -6], "w": 10, "d": 10},
     {"type": "rock", "at": [OX - 6.5, -6], "scale": 1.1}, {"type": "rock", "at": [OX + 6.5, -6], "scale": 1.1},
+    # extra background life around the square
+    {"type": "car", "at": [OX - 36, -20], "rot": 90}, {"type": "car", "at": [OX + 40, -20], "rot": 90}, {"type": "car", "at": [OX + 8, -20], "rot": 90},
+    {"type": "bench", "at": [OX - 22, 6], "rot": 90}, {"type": "bench", "at": [OX + 22, 6], "rot": 270}, {"type": "bench", "at": [OX, 18], "rot": 0},
+    {"type": "tree", "at": [OX - 40, 14], "scale": 3.3}, {"type": "tree", "at": [OX + 42, 16], "scale": 3.0},
+    {"type": "bush", "at": [OX - 14, 20], "scale": 1.5}, {"type": "bush", "at": [OX + 16, 20], "scale": 1.6},
+    {"type": "flowers", "at": [OX - 30, 20], "size": [8, 2]}, {"type": "flowers", "at": [OX + 30, 20], "size": [8, 2]},
+    {"type": "streetlight", "at": [OX - 20, 2]}, {"type": "streetlight", "at": [OX + 20, 2]}, {"type": "streetlight", "at": [OX - 46, -26]},
+    {"type": "house", "at": [OX - 80, -30], "w": 14, "d": 10, "h": 7}, {"type": "house", "at": [OX + 84, -30], "w": 14, "d": 10, "h": 8},
+    # pajama-neighbour homes near the house
+    {"type": "house", "at": [60, -30], "w": 14, "d": 10, "h": 7}, {"type": "house", "at": [-60, -30], "w": 14, "d": 10, "h": 7},
+    {"type": "tree", "at": [40, -26], "scale": 3.2}, {"type": "tree", "at": [-40, -26], "scale": 3.0},
 ])
 s = Story(SLUG, "My dog's snore evacuated the town", world, season="summer", time="night",
-          cast=("mom", "neighbor", "judge", "cop", "baker", "kid", "grandma", "mailman", "girl"))
+          cast=("mom", "neighbor", "judge", "cop", "baker", "kid", "grandma", "mailman", "girl", "librarian", "guy"))
 s.crowd = []
 SQ = lambda x, z: [OX + x, z]
 def crowd(anim, face, dx=0, fx=None, to=None):
@@ -28,6 +39,22 @@ def crowd(anim, face, dx=0, fx=None, to=None):
         if to: a["to"] = [OX + x + to, z]
         out.append(a)
     return out
+_BG = {
+ 1: [("mom", [-8, -12], "panic", "shock"), ("grandma", [-22, -12], "scared", "shock")],
+ 3: [("librarian", SQ(30, 12), "lookAround", "shock"), ("guy", SQ(-34, 10), "point", "shock")],
+ 4: [("librarian", SQ(30, 12), "scared", "shock"), ("guy", SQ(-34, 10), "lookUp", "shock")],
+ 5: [("librarian", SQ(30, 12), "panic", "shock"), ("guy", SQ(-34, 10), "scared", "shock")],
+ 6: [("librarian", SQ(26, 14), "run", "scared"), ("guy", SQ(-30, 12), "run", "scared")],
+ 10: [("librarian", SQ(30, 12), "cheer", "laugh"), ("guy", SQ(-34, 10), "cheer", "laugh")],
+ 11: [("mom", [-12, -12], "lookAround", "nervous")],
+ 12: [("librarian", SQ(24, 14), "run", "scared"), ("guy", SQ(-28, 12), "run", "scared")],
+}
+_orig_s = s.s
+def _s(*a, **k):
+    n = s.n + 1
+    acts = list(k.pop("actors", ())) + [{"id": i, "at": at, "rot": 0, "anim": an, "face": fc} for i, at, an, fc in _BG.get(n, [])]
+    return _orig_s(*a, actors=acts, **k)
+s.s = _s
 TANKB = [8, -8]   # Tank asleep in the house
 
 # 1 hook: the house shakes

@@ -17,9 +17,40 @@ world = room(extra=[
     {"type": "tree", "at": [86, -52], "scale": 3.2}, {"type": "tree", "at": [160, -50], "scale": 3.2},
     {"type": "streetlight", "at": [60, -45]}, {"type": "streetlight", "at": [100, -45]},
     {"type": "ground", "at": [-10, 4], "size": [14, 9], "kind": "concrete", "color": "#d96b8a", "layer": 3},
+    # extra background life: neighbour houses, parked cars, trees, bushes, benches, lamps along the road
+    {"type": "house", "at": [-48, -50], "w": 14, "d": 10, "h": 8}, {"type": "house", "at": [-20, -54], "w": 14, "d": 10, "h": 7},
+    {"type": "house", "at": [20, -56], "w": 16, "d": 10, "h": 8}, {"type": "house", "at": [52, -54], "w": 14, "d": 10, "h": 7},
+    {"type": "building", "at": [78, -78], "w": 22, "d": 14, "h": 24},
+    {"type": "car", "at": [30, -33], "rot": 90}, {"type": "car", "at": [74, -35], "rot": 90}, {"type": "car", "at": [-30, -33], "rot": 90},
+    {"type": "tree", "at": [-6, -48], "scale": 3.0}, {"type": "tree", "at": [36, -50], "scale": 3.4}, {"type": "tree", "at": [66, -49], "scale": 3.1},
+    {"type": "bush", "at": [2, -46], "scale": 1.5}, {"type": "bush", "at": [44, -47], "scale": 1.6}, {"type": "bush", "at": [96, -48], "scale": 1.7},
+    {"type": "bench", "at": [88, -44], "rot": 180}, {"type": "bench", "at": [-8, -44], "rot": 180},
+    {"type": "streetlight", "at": [20, -45]}, {"type": "streetlight", "at": [-20, -45]},
+    {"type": "flowers", "at": [108, -52], "size": [8, 1.6]}, {"type": "flowers", "at": [140, -52], "size": [8, 1.6]},
+    {"type": "fence", "at": [124, -50], "length": 36},
+    {"type": "cloud", "at": [20, -120], "y": 46, "scale": 7}, {"type": "cloud", "at": [100, -130], "y": 52, "scale": 9},
 ])
-s = Story(SLUG, "My dog wouldn't let me go to school", world, season="summer", time="morning", cast=("mom", "judge", "cop"))
+s = Story(SLUG, "My dog wouldn't let me go to school", world, season="summer", time="morning", cast=("mom", "judge", "cop", "neighbor", "baker", "kid", "grandma", "mailman", "girl"))
 s.crowd = []
+# background people per scene number (1-based). Scenes 7-9 stay empty on purpose: "Nobody was there".
+_BG = {
+ 1: [("mom", [-8, -12], "panic", "shock"), ("grandma", [-20, -12], "lookAround", "nervous")],
+ 2: [("mom", [-8, -12], "point", "shock"), ("girl", [-22, -12], "lookAround", "smile")],
+ 3: [("mom", [-6, -12], "scared", "shock"), ("grandma", [-20, -12], "panic", "shock"), ("girl", [-22, 4], "scared", "shock")],
+ 4: [("neighbor", [30, -30], "lookUp", "shock"), ("kid", [-10, -32], "point", "laugh")],
+ 5: [("neighbor", [34, -30], "point", "shock"), ("kid", [-6, -32], "lookAround", "smug"), ("baker", [-22, -33], "talk", "smile")],
+ 6: [("mailman", [38, -44], "wave", "smile"), ("baker", [54, -44], "lookAround", "shock"), ("kid", [26, -44], "point", "laugh")],
+ 10: [("mailman", [100, -46], "idle", "smile")],
+ 11: [("baker", [72, -44], "wave", "smile"), ("grandma", [60, -44], "wave", "happy"), ("kid", [88, -44], "nod", "smile")],
+ 12: [("mom", [-16, -12], "crossArms", "smile"), ("girl", [-22, -4], "wave", "happy")],
+ 13: [("mom", [-16, -12], "nod", "happy"), ("grandma", [-22, -4], "idle", "smile")],
+}
+_orig_s = s.s
+def _s(*a, **k):
+    n = s.n + 1
+    acts = list(k.pop("actors", ())) + [{"id": i, "at": at, "rot": 0, "anim": an, "face": fc} for i, at, an, fc in _BG.get(n, [])]
+    return _orig_s(*a, actors=acts, **k)
+s.s = _s
 DOOR = [25, -6]
 COUCH = {"type": "wall", "at": [22, -6], "size": [5, 4.5, 15], "kind": "wood", "color": "#8e5aa8"}
 

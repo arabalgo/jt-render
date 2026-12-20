@@ -84,24 +84,76 @@ window.EPISODE = {
     "eyes": "dots"
    }
   },
-  "girl": {
-   "name": "Girl",
+  "neighbor": {
+   "name": "Neighbor",
    "skin": "#f0c29a",
    "tall": false,
    "shirt": {
-    "color": "#ffca28",
+    "color": "#e0a030",
+    "pattern": "plain",
+    "style": "jacket",
+    "tie": "#c0392b",
+    "tee": "#ffffff"
+   },
+   "pants": {
+    "color": "#3b4a5a",
+    "shoe": "#222222"
+   },
+   "hair": {
+    "style": "buzz",
+    "color": "#9a9a9a"
+   },
+   "hat": {
+    "style": "none"
+   },
+   "face": {
+    "eyes": "glasses"
+   }
+  },
+  "baker": {
+   "name": "Baker",
+   "skin": "#f0c29a",
+   "tall": false,
+   "shirt": {
+    "color": "#f4f1ea",
     "pattern": "plain",
     "style": "tee",
     "tie": "#c0392b",
     "tee": "#ffffff"
    },
    "pants": {
-    "color": "#6a1b9a",
+    "color": "#8d6e63",
     "shoe": "#222222"
    },
    "hair": {
-    "style": "bun",
-    "color": "#5d4037"
+    "style": "buzz",
+    "color": "#6d4c41"
+   },
+   "hat": {
+    "style": "none"
+   },
+   "face": {
+    "eyes": "dots"
+   }
+  },
+  "kid": {
+   "name": "Kid",
+   "skin": "#f0c29a",
+   "tall": false,
+   "shirt": {
+    "color": "#29b6f6",
+    "pattern": "plain",
+    "style": "tee",
+    "tie": "#c0392b",
+    "tee": "#ffffff"
+   },
+   "pants": {
+    "color": "#455a64",
+    "shoe": "#222222"
+   },
+   "hair": {
+    "style": "messy",
+    "color": "#3e2723"
    },
    "hat": {
     "style": "none"
@@ -134,6 +186,58 @@ window.EPISODE = {
    },
    "face": {
     "eyes": "glasses"
+   }
+  },
+  "mailman": {
+   "name": "Mailman",
+   "skin": "#f0c29a",
+   "tall": false,
+   "shirt": {
+    "color": "#3f51b5",
+    "pattern": "plain",
+    "style": "jacket",
+    "tie": "#c0392b",
+    "tee": "#ffffff"
+   },
+   "pants": {
+    "color": "#263238",
+    "shoe": "#222222"
+   },
+   "hair": {
+    "style": "buzz",
+    "color": "#212121"
+   },
+   "hat": {
+    "style": "none"
+   },
+   "face": {
+    "eyes": "dots"
+   }
+  },
+  "girl": {
+   "name": "Girl",
+   "skin": "#f0c29a",
+   "tall": false,
+   "shirt": {
+    "color": "#ffca28",
+    "pattern": "plain",
+    "style": "tee",
+    "tie": "#c0392b",
+    "tee": "#ffffff"
+   },
+   "pants": {
+    "color": "#6a1b9a",
+    "shoe": "#222222"
+   },
+   "hair": {
+    "style": "bun",
+    "color": "#5d4037"
+   },
+   "hat": {
+    "style": "none"
+   },
+   "face": {
+    "eyes": "dots"
    }
   }
  },
@@ -340,6 +444,206 @@ window.EPISODE = {
    "kind": "concrete",
    "color": "#d96b8a",
    "layer": 3
+  },
+  {
+   "type": "house",
+   "at": [
+    -48,
+    -50
+   ],
+   "w": 14,
+   "d": 10,
+   "h": 8
+  },
+  {
+   "type": "house",
+   "at": [
+    -20,
+    -54
+   ],
+   "w": 14,
+   "d": 10,
+   "h": 7
+  },
+  {
+   "type": "house",
+   "at": [
+    20,
+    -56
+   ],
+   "w": 16,
+   "d": 10,
+   "h": 8
+  },
+  {
+   "type": "house",
+   "at": [
+    52,
+    -54
+   ],
+   "w": 14,
+   "d": 10,
+   "h": 7
+  },
+  {
+   "type": "building",
+   "at": [
+    78,
+    -78
+   ],
+   "w": 22,
+   "d": 14,
+   "h": 24
+  },
+  {
+   "type": "car",
+   "at": [
+    30,
+    -33
+   ],
+   "rot": 90
+  },
+  {
+   "type": "car",
+   "at": [
+    74,
+    -35
+   ],
+   "rot": 90
+  },
+  {
+   "type": "car",
+   "at": [
+    -30,
+    -33
+   ],
+   "rot": 90
+  },
+  {
+   "type": "tree",
+   "at": [
+    -6,
+    -48
+   ],
+   "scale": 3.0
+  },
+  {
+   "type": "tree",
+   "at": [
+    36,
+    -50
+   ],
+   "scale": 3.4
+  },
+  {
+   "type": "tree",
+   "at": [
+    66,
+    -49
+   ],
+   "scale": 3.1
+  },
+  {
+   "type": "bush",
+   "at": [
+    2,
+    -46
+   ],
+   "scale": 1.5
+  },
+  {
+   "type": "bush",
+   "at": [
+    44,
+    -47
+   ],
+   "scale": 1.6
+  },
+  {
+   "type": "bush",
+   "at": [
+    96,
+    -48
+   ],
+   "scale": 1.7
+  },
+  {
+   "type": "bench",
+   "at": [
+    88,
+    -44
+   ],
+   "rot": 180
+  },
+  {
+   "type": "bench",
+   "at": [
+    -8,
+    -44
+   ],
+   "rot": 180
+  },
+  {
+   "type": "streetlight",
+   "at": [
+    20,
+    -45
+   ]
+  },
+  {
+   "type": "streetlight",
+   "at": [
+    -20,
+    -45
+   ]
+  },
+  {
+   "type": "flowers",
+   "at": [
+    108,
+    -52
+   ],
+   "size": [
+    8,
+    1.6
+   ]
+  },
+  {
+   "type": "flowers",
+   "at": [
+    140,
+    -52
+   ],
+   "size": [
+    8,
+    1.6
+   ]
+  },
+  {
+   "type": "fence",
+   "at": [
+    124,
+    -50
+   ],
+   "length": 36
+  },
+  {
+   "type": "cloud",
+   "at": [
+    20,
+    -120
+   ],
+   "y": 46,
+   "scale": 7
+  },
+  {
+   "type": "cloud",
+   "at": [
+    100,
+    -130
+   ],
+   "y": 52,
+   "scale": 9
   }
  ],
  "scenes": [
@@ -361,6 +665,26 @@ window.EPISODE = {
      "rot": -90,
      "anim": "panic",
      "face": "shock"
+    },
+    {
+     "id": "mom",
+     "at": [
+      -8,
+      -12
+     ],
+     "rot": 0,
+     "anim": "panic",
+     "face": "shock"
+    },
+    {
+     "id": "grandma",
+     "at": [
+      -20,
+      -12
+     ],
+     "rot": 0,
+     "anim": "lookAround",
+     "face": "nervous"
     }
    ],
    "props": [
@@ -401,6 +725,26 @@ window.EPISODE = {
       16,
       2
      ]
+    },
+    {
+     "id": "mom",
+     "at": [
+      -8,
+      -12
+     ],
+     "rot": 0,
+     "anim": "point",
+     "face": "shock"
+    },
+    {
+     "id": "girl",
+     "at": [
+      -22,
+      -12
+     ],
+     "rot": 0,
+     "anim": "lookAround",
+     "face": "smile"
     }
    ],
    "props": [
@@ -437,6 +781,36 @@ window.EPISODE = {
       0
      ],
      "rot": -90,
+     "anim": "scared",
+     "face": "shock"
+    },
+    {
+     "id": "mom",
+     "at": [
+      -6,
+      -12
+     ],
+     "rot": 0,
+     "anim": "scared",
+     "face": "shock"
+    },
+    {
+     "id": "grandma",
+     "at": [
+      -20,
+      -12
+     ],
+     "rot": 0,
+     "anim": "panic",
+     "face": "shock"
+    },
+    {
+     "id": "girl",
+     "at": [
+      -22,
+      4
+     ],
+     "rot": 0,
      "anim": "scared",
      "face": "shock"
     }
@@ -498,6 +872,26 @@ window.EPISODE = {
       16,
       -28
      ]
+    },
+    {
+     "id": "neighbor",
+     "at": [
+      30,
+      -30
+     ],
+     "rot": 0,
+     "anim": "lookUp",
+     "face": "shock"
+    },
+    {
+     "id": "kid",
+     "at": [
+      -10,
+      -32
+     ],
+     "rot": 0,
+     "anim": "point",
+     "face": "laugh"
     }
    ],
    "props": []
@@ -520,6 +914,36 @@ window.EPISODE = {
      "rot": -90,
      "anim": "scared",
      "face": "shock"
+    },
+    {
+     "id": "neighbor",
+     "at": [
+      34,
+      -30
+     ],
+     "rot": 0,
+     "anim": "point",
+     "face": "shock"
+    },
+    {
+     "id": "kid",
+     "at": [
+      -6,
+      -32
+     ],
+     "rot": 0,
+     "anim": "lookAround",
+     "face": "smug"
+    },
+    {
+     "id": "baker",
+     "at": [
+      -22,
+      -33
+     ],
+     "rot": 0,
+     "anim": "talk",
+     "face": "smile"
     }
    ],
    "props": [
@@ -558,6 +982,36 @@ window.EPISODE = {
       70,
       -38
      ]
+    },
+    {
+     "id": "mailman",
+     "at": [
+      38,
+      -44
+     ],
+     "rot": 0,
+     "anim": "wave",
+     "face": "smile"
+    },
+    {
+     "id": "baker",
+     "at": [
+      54,
+      -44
+     ],
+     "rot": 0,
+     "anim": "lookAround",
+     "face": "shock"
+    },
+    {
+     "id": "kid",
+     "at": [
+      26,
+      -44
+     ],
+     "rot": 0,
+     "anim": "point",
+     "face": "laugh"
     }
    ],
    "props": [
@@ -719,6 +1173,16 @@ window.EPISODE = {
      "anim": "point",
      "face": "shock",
      "talk": true
+    },
+    {
+     "id": "mailman",
+     "at": [
+      100,
+      -46
+     ],
+     "rot": 0,
+     "anim": "idle",
+     "face": "smile"
     }
    ],
    "props": [
@@ -757,6 +1221,36 @@ window.EPISODE = {
       50,
       -40
      ]
+    },
+    {
+     "id": "baker",
+     "at": [
+      72,
+      -44
+     ],
+     "rot": 0,
+     "anim": "wave",
+     "face": "smile"
+    },
+    {
+     "id": "grandma",
+     "at": [
+      60,
+      -44
+     ],
+     "rot": 0,
+     "anim": "wave",
+     "face": "happy"
+    },
+    {
+     "id": "kid",
+     "at": [
+      88,
+      -44
+     ],
+     "rot": 0,
+     "anim": "nod",
+     "face": "smile"
     }
    ],
    "props": [
@@ -795,6 +1289,26 @@ window.EPISODE = {
      "rot": 0,
      "anim": "idle",
      "face": "smile"
+    },
+    {
+     "id": "mom",
+     "at": [
+      -16,
+      -12
+     ],
+     "rot": 0,
+     "anim": "crossArms",
+     "face": "smile"
+    },
+    {
+     "id": "girl",
+     "at": [
+      -22,
+      -4
+     ],
+     "rot": 0,
+     "anim": "wave",
+     "face": "happy"
     }
    ],
    "props": [
@@ -839,6 +1353,26 @@ window.EPISODE = {
      "rot": 0,
      "anim": "lie",
      "face": "sleepy"
+    },
+    {
+     "id": "mom",
+     "at": [
+      -16,
+      -12
+     ],
+     "rot": 0,
+     "anim": "nod",
+     "face": "happy"
+    },
+    {
+     "id": "grandma",
+     "at": [
+      -22,
+      -4
+     ],
+     "rot": 0,
+     "anim": "idle",
+     "face": "smile"
     }
    ],
    "props": [
