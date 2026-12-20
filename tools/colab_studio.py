@@ -28,5 +28,6 @@ def finish(name, voice, ass, drive='/content/drive/MyDrive/JT-videos'):
     sp.run('cd %s && ffmpeg -y -v error -i %s -i %s -map 0:v -map 1:a -vf "ass=%s" -c:v libx264 -crf 21 -preset fast '
            '-c:a aac -b:a 160k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest "%s"' % (S, src, voice, ass, out), shell=True, check=True)
     print('SAVED', out, os.path.getsize(out) // 1024, 'KB')
-    sp.run('ffmpeg -y -v error -i "%s" -vf fps=2,scale=240:-1,tile=6x2 -frames:v 1 /content/sheet.png' % out, shell=True)
+    d = float(sp.run('ffprobe -v error -show_entries format=duration -of csv=p=0 "%s"' % out, shell=True, capture_output=True, text=True).stdout or 6)
+    sp.run('ffmpeg -y -v error -i "%s" -vf fps=%.4f,scale=200:-1,tile=8x2 -frames:v 1 /content/sheet.png' % (out, 16 / d), shell=True)
     display(Image('/content/sheet.png', width=1100))
