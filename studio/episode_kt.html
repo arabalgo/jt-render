@@ -1127,8 +1127,7 @@ const KT = {};
   R(4.6, 1.4, 3.6, gold, 0, 2.1, 0, th, 0.15); R(4.2, 0.5, 3.2, red, 0, 3.0, 0.1, th, 0.2);
   R(4.6, 6.5, 0.7, gold, 0, 5.4, -1.6, th, 0.2); R(3.8, 5.4, 0.3, red, 0, 5.3, -1.2, th, 0.15);
   for (const s of [-1, 1]) { R(0.7, 2.2, 3.4, gold, s * 2.5, 3.3, 0, th, 0.15); Sp(0.55, gold, s * 2.3, 8.9, -1.6, th); }
-  const cr = new THREE.Group(); th.add(cr); cr.position.set(0, 9.2, -1.6);
-  Cy(1.0, 1.0, 0.5, gold, 0, 0, 0, cr, 20); for (let i = 0; i < 5; i++) { const c = mesh(new THREE.ConeGeometry(0.22, 0.8, 8), gold); c.position.set(-0.8 + i * 0.4, 0.6, 0.5); cr.add(c); }
+  Sp(0.7, gold, 0, 9.0, -1.6, th);   // a gold ball on the throne back (no crown there: the only crown is the one Tank wears)
   const carpet = KT.carpet = smProp(new THREE.Group()); B(4.2, 0.06, 26, red, 0, 0.04, 0, carpet); B(4.6, 0.05, 26.2, gold, 0, 0.02, 0, carpet);
   // banners on poles either side
   KT.banners = []; for (const s of [-1, 1]) { const b = smProp(new THREE.Group()); Cy(0.15, 0.15, 11, MAT.dark, 0, 5.5, 0, b, 8); B(2.6, 4.2, 0.1, red, 1.4 * s, 8.4, 0, b); Sp(0.4, gold, 0, 11.2, 0, b); KT.banners.push(b); }
@@ -1182,9 +1181,9 @@ function ktKing(T, o = {}) { smPut(tank, 0, KT_Z + 0.9, 0, 1.4); tank.scale.setS
   animTank(tank, T, { expr: o.expr || 'smug', stand: 1, look: o.look || 0, laugh: o.laugh || 0 });
   if (o.point) { const a = tank.userData.armR; a.rotation.set(-1.35 * o.point, 0, -0.35 * o.point); a.userData.elbow.rotation.set(0, 0, 0); } }
 function ktBow(p, T, x, z, ry, deep = 0.5) { smP(p, T, x, z, ry, { expr: 'happyclosed' }); p.userData.body.rotation.x = deep * (0.85 + 0.15 * Math.sin(T * 2 + p.id)); return p; }
-function ktCrowd(T) {
+function ktCrowd(T, nx = 1e9, nz = 0, r = 4.6) {   // leaves out anyone within r of (nx, nz) so nobody stands in front of the camera
   [[tGran, -5.5, KT_Z + 8, 0.5], [tOldMan, -6.5, KT_Z + 12, 0.45], [tMum, -5.2, KT_Z + 16, 0.55], [tGirl, 5.4, KT_Z + 8.5, 0.5], [tTeen, 6.3, KT_Z + 12.5, 0.55], [tDad, 5.6, KT_Z + 16.5, 0.5]]
-    .forEach(([p, x, z, d]) => ktBow(p, T, x, z, Math.atan2(-x, KT_Z - z), d * 0.6));
+    .forEach(([p, x, z, d]) => { if (Math.hypot(x - nx, z - nz) > r) ktBow(p, T, x, z, Math.atan2(-x, KT_Z - z), d * 0.6); });
   smP(tCop, T, -9.5, KT_Z + 3, 0.9, { expr: 'proud' }); smP(tShop, T, 9.5, KT_Z + 3, -0.9, { expr: 'proud' });
 }
 // John's face sits at about y 6.4 when he stands on the ground
@@ -1199,11 +1198,11 @@ const SHOTSKT = {
     smJohn(T, -1.0, KT_Z + 21.5, 0.2, { expr: 'scared', talk: 1 });
     return smBoth(ktFace(0.25, 7.5, 36)); },
   // 3 POINT: the king points one big paw at the royal pizza
-  kt_point: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug', point: ease(clamp01(t / 0.35)) }); ktCrowd(T);
+  kt_point: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug', point: ease(clamp01(t / 0.35)) }); ktCrowd(T, 6.5, KT_Z + 12, 3);
     smPut(KT.table, 5.5, KT_Z + 6, 0);
     return smBoth(smFit([tank, KT.table], { az: 0.45, pad: 1.0, el: 5, fov: 44 })); },
   // 4 TASTE: John takes a bite, the king watches
-  kt_taste: (t, T) => { ktSet(T); ktKing(T, { expr: t > 0.6 ? 'happy' : 'smug' }); ktCrowd(T);
+  kt_taste: (t, T) => { ktSet(T); ktKing(T, { expr: t > 0.6 ? 'happy' : 'smug' }); ktCrowd(T, 7, KT_Z + 11.2);
     smPut(KT.table, 7.5, KT_Z + 8, 0); smJohn(T, 7.0, KT_Z + 11.2, 0.15, { expr: t > 0.5 ? 'happy' : 'worried', talk: 1 });
     const up = Math.sin(Math.min(1, t / 0.4) * Math.PI / 2); KT.slice.visible = true;
     KT.slice.position.set(jon.position.x + 0.3, 5.1 + 0.8 * up, jon.position.z + 1.15); KT.slice.rotation.set(0, 0.15, -Math.PI / 2);
@@ -1213,17 +1212,17 @@ const SHOTSKT = {
     smPut(KT.table, 5.5, KT_Z + 6, 0); KT.pizza.visible = false; smPut(KT.soup, 5.5, KT_Z + 6, 0, 3.55);
     return smBoth(smFit([tank, KT.table], { az: -0.12, pad: 0.95, el: 4, fov: 42 })); },
   // 6 SOUP TASTE: John tips the bowl up
-  kt_soupT: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T);
+  kt_soupT: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T, 6.5, KT_Z + 11);
     smJohn(T, 6.5, KT_Z + 11, -0.1, { expr: t > 0.5 ? 'happyclosed' : 'worried' });
     const up = ease(clamp01(t / 0.4)); smPut(KT.soup, 6.5 + 0.1, KT_Z + 11 + 1.5, 0, 3.6 + 1.6 * up); KT.soup.rotation.x = -0.6 * up;
     return smBoth(ktFace(-0.3, 9, 40, 5.7)); },
   // 7 CAKE: a pink three-layer cake, John grinning (other side of the square)
-  kt_cake: (t, T) => { ktSet(T); ktKing(T, { expr: 'happy' }); ktCrowd(T);
+  kt_cake: (t, T) => { ktSet(T); ktKing(T, { expr: 'happy' }); ktCrowd(T, -4, KT_Z + 12);
     smJohn(T, -4, KT_Z + 12, 0.1, { expr: 'happy', talk: 1 });
     smPut(KT.cake, -4 + 0.15, KT_Z + 12 + 1.7, 0, 3.0 + 0.15 * Math.sin(T * 6));
     return smBoth(ktFace(0.2, 10.5, 42, 5.3)); },
   // 8 WATERMELON: a whole one, held high, John shocked
-  kt_melon: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T);
+  kt_melon: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T, -4, KT_Z + 12);
     smJohn(T, -4, KT_Z + 12, 0.1, { expr: 'shocked', cheer: 1 });
     const k = ease(clamp01(t / 0.35)); smPut(KT.melon, -4, KT_Z + 12.3, 0.2 * Math.sin(T * 5), 6 + 4.6 * k); KT.melon.scale.setScalar(0.6 + 0.4 * k);
     return smBoth(rig(SMLP(-4 + 3.0, 6.8, KT_Z + 27), SMLP(-4, 7.6, KT_Z + 12), 46)); },
