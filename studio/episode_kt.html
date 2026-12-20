@@ -1147,15 +1147,39 @@ const KT = {};
   const tc = KT.crown = new THREE.Group(); tank.userData.neck.add(tc); tc.position.set(0, 1.75, 0.05); tc.visible = false;
   Cy(1.05, 1.0, 0.55, gold, 0, 0, 0, tc, 24); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const c = mesh(new THREE.ConeGeometry(0.2, 0.7, 8), gold); c.position.set(Math.cos(a) * 0.95, 0.55, Math.sin(a) * 0.95); tc.add(c); }
   for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + 0.4; Sp(0.14, M('#1e88e5', { roughness: 0.1, metalness: 0.3 }), Math.cos(a) * 1.04, 0.05, Math.sin(a) * 1.04, tc, 10); }
+  // the same crown, later on John's head; the last slice for Tank
+  KT.crownJ = smProp(tc.clone()); KT.slice2 = smProp(sl.clone());
+  // soup bowl with a spoon
+  const sb = KT.soup = smProp(new THREE.Group()); Cy(1.3, 0.8, 0.9, M('#f4f1ea'), 0, 0.45, 0, sb, 24); Cy(1.2, 1.2, 0.05, M('#e08a2e', { roughness: 0.35 }), 0, 0.86, 0, sb, 24);
+  for (let i = 0; i < 5; i++) Sp(0.14, M(i % 2 ? '#7cb342' : '#ffffff'), Math.cos(i * 1.3) * 0.6, 0.9, Math.sin(i * 1.3) * 0.6, sb, 8);
+  { const sp = B(0.2, 0.08, 1.9, M('#cfd3d6', { metalness: 0.7, roughness: 0.25 }), 0.55, 1.2, 0.3, sb); sp.rotation.x = -0.55; }
+  // three-layer pink cake with a cherry
+  const ck = KT.cake = smProp(new THREE.Group()); Cy(1.5, 1.5, 1.0, M('#f7c6d9'), 0, 0.5, 0, ck, 28); Cy(1.1, 1.1, 0.8, M('#fff3e0'), 0, 1.4, 0, ck, 28);
+  Cy(0.7, 0.7, 0.6, M('#f7c6d9'), 0, 2.1, 0, ck, 24); Sp(0.3, M('#d32f2f', { roughness: 0.3 }), 0, 2.6, 0, ck, 12);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; Sp(0.17, M('#ffffff'), Math.cos(a) * 1.45, 1.0, Math.sin(a) * 1.45, ck, 8); }
+  // a whole striped watermelon
+  const mt = canvasTex(256, 128, (g) => { g.fillStyle = '#4c9a34'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#1f5a1a'; for (let x = 0; x < 256; x += 32) g.fillRect(x, 0, 13, 128); });
+  const ml = KT.melon = smProp(new THREE.Group()); Sp(1.9, M('#ffffff', { map: mt, roughness: 0.45 }), 0, 0, 0, ml, 32).scale.set(1, 0.82, 0.82);
+  // a house wall with a flower-box window (local +z faces the street)
+  const wl = KT.wall = smProp(new THREE.Group()); const bm = M('#ffffff', { map: TX.brick }), wf = M('#ffffff');
+  B(5, 12, 0.8, bm, -5.5, 6, 0, wl); B(5, 12, 0.8, bm, 5.5, 6, 0, wl); B(6, 3.5, 0.8, bm, 0, 1.75, 0, wl); B(6, 3.5, 0.8, bm, 0, 10.25, 0, wl);
+  B(6.4, 0.35, 1.0, wf, 0, 3.6, 0, wl); B(6.4, 0.35, 1.0, wf, 0, 8.4, 0, wl); B(0.35, 5, 1.0, wf, -3.1, 6, 0, wl); B(0.35, 5, 1.0, wf, 3.1, 6, 0, wl);
+  B(16, 0.6, 1.4, M('#8d6e63'), 0, 12.3, 0, wl); B(6.8, 0.6, 1.4, M('#7a4a2a'), 0, 3.2, 0.8, wl);
+  for (let i = 0; i < 7; i++) { Sp(0.36, M(['#e53935', '#fdd835', '#ec407a'][i % 3]), -2.7 + i * 0.9, 3.75, 0.85, wl, 10); Sp(0.3, M('#43a047'), -2.3 + i * 0.75, 3.55, 1.2, wl, 8); }
+  B(11, 9, 0.3, M('#e8d2b0'), 0, 6, -4.5, wl); B(0.3, 9, 5, M('#d9c09a'), -5, 6, -2.3, wl); B(0.3, 9, 5, M('#d9c09a'), 5, 6, -2.3, wl);
+  for (const s of [-1, 1]) { const sh = B(1.6, 5.2, 0.15, M('#2e7d6f'), s * 4.0, 6, 0.5, wl); }
+  // John's belly (the hoodie, stuffed)
+  const bl = KT.belly = smProp(new THREE.Group()); Sp(1.2, M('#3f9142', { roughness: 0.85 }), 0, 0, 0, bl, 28).scale.set(1.15, 1, 0.9);
+  B(0.12, 0.9, 0.12, M('#ffffff'), -0.35, 0.65, 0.95, bl); B(0.12, 0.9, 0.12, M('#ffffff'), 0.35, 0.65, 0.95, bl);
 }
 const KT_Z = -14;    // throne position in the square, the town hall with its clock behind
 const ktHideSquare = () => { for (const o of [pedestal, goldChalk, signPost, booth, sunflower]) o.visible = false; };
 const ktReset0 = resetC;
-resetC = function () { ktReset0(); KT.crown.visible = false; for (const o of [pedestal, goldChalk, signPost, booth, sunflower]) o.visible = true; };
+resetC = function () { ktReset0(); KT.crown.visible = false; KT.pizza.visible = true; KT.slice2.scale.setScalar(1); for (const o of [pedestal, goldChalk, signPost, booth, sunflower]) o.visible = true; };
 function ktSet(T) { shWhere('square'); shTime('afternoon'); ktHideSquare();
   smPut(KT.throne, 0, KT_Z, 0); smPut(KT.carpet, 0, KT_Z + 14, 0); smPut(KT.banners[0], -7, KT_Z + 1, 0); smPut(KT.banners[1], 7, KT_Z + 1, 0); }
-function ktKing(T, o = {}) { smPut(tank, 0, KT_Z + 0.9, 0, 1.4); tank.scale.setScalar(0.86 * 1.1); KT.crown.visible = true;
-  animTank(tank, T, { expr: o.expr || 'smug', stand: 1, look: o.look || 0 });
+function ktKing(T, o = {}) { smPut(tank, 0, KT_Z + 0.9, 0, 1.4); tank.scale.setScalar(0.86 * 1.1); KT.crown.visible = o.crown !== false;
+  animTank(tank, T, { expr: o.expr || 'smug', stand: 1, look: o.look || 0, laugh: o.laugh || 0 });
   if (o.point) { const a = tank.userData.armR; a.rotation.set(-1.35 * o.point, 0, -0.35 * o.point); a.userData.elbow.rotation.set(0, 0, 0); } }
 function ktBow(p, T, x, z, ry, deep = 0.5) { smP(p, T, x, z, ry, { expr: 'happyclosed' }); p.userData.body.rotation.x = deep * (0.85 + 0.15 * Math.sin(T * 2 + p.id)); return p; }
 function ktCrowd(T) {
@@ -1176,15 +1200,72 @@ const SHOTSKT = {
     return smBoth(ktFace(0.25, 7.5, 36)); },
   // 3 POINT: the king points one big paw at the royal pizza
   kt_point: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug', point: ease(clamp01(t / 0.35)) }); ktCrowd(T);
-    smPut(KT.table, 5.5, KT_Z + 7, 0); smJohn(T, 6.5, KT_Z + 11, Math.PI + 0.9, { expr: 'worried' });
-    return smBoth(smFit([tank, KT.table, jon], { az: 0.55, pad: 1.0, el: 6, fov: 46 })); },
+    smPut(KT.table, 5.5, KT_Z + 6, 0);
+    return smBoth(smFit([tank, KT.table], { az: 0.45, pad: 1.0, el: 5, fov: 44 })); },
   // 4 TASTE: John takes a bite, the king watches
   kt_taste: (t, T) => { ktSet(T); ktKing(T, { expr: t > 0.6 ? 'happy' : 'smug' }); ktCrowd(T);
     smPut(KT.table, 7.5, KT_Z + 8, 0); smJohn(T, 7.0, KT_Z + 11.2, 0.15, { expr: t > 0.5 ? 'happy' : 'worried', talk: 1 });
     const up = Math.sin(Math.min(1, t / 0.4) * Math.PI / 2); KT.slice.visible = true;
     KT.slice.position.set(jon.position.x + 0.3, 5.1 + 0.8 * up, jon.position.z + 1.15); KT.slice.rotation.set(0, 0.15, -Math.PI / 2);
     return smBoth(ktFace(0.3, 9, 40, 5.9)); },
+  // 5 SOUP: the paw swings to a steaming bowl
+  kt_soup: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug', point: 0.6 + 0.4 * ease(clamp01(t / 0.3)) }); ktCrowd(T);
+    smPut(KT.table, 5.5, KT_Z + 6, 0); KT.pizza.visible = false; smPut(KT.soup, 5.5, KT_Z + 6, 0, 3.55);
+    return smBoth(smFit([tank, KT.table], { az: -0.12, pad: 0.95, el: 4, fov: 42 })); },
+  // 6 SOUP TASTE: John tips the bowl up
+  kt_soupT: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T);
+    smJohn(T, 6.5, KT_Z + 11, -0.1, { expr: t > 0.5 ? 'happyclosed' : 'worried' });
+    const up = ease(clamp01(t / 0.4)); smPut(KT.soup, 6.5 + 0.1, KT_Z + 11 + 1.5, 0, 3.6 + 1.6 * up); KT.soup.rotation.x = -0.6 * up;
+    return smBoth(ktFace(-0.3, 9, 40, 5.7)); },
+  // 7 CAKE: a pink three-layer cake, John grinning (other side of the square)
+  kt_cake: (t, T) => { ktSet(T); ktKing(T, { expr: 'happy' }); ktCrowd(T);
+    smJohn(T, -4, KT_Z + 12, 0.1, { expr: 'happy', talk: 1 });
+    smPut(KT.cake, -4 + 0.15, KT_Z + 12 + 1.7, 0, 3.0 + 0.15 * Math.sin(T * 6));
+    return smBoth(ktFace(0.2, 10.5, 42, 5.3)); },
+  // 8 WATERMELON: a whole one, held high, John shocked
+  kt_melon: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T);
+    smJohn(T, -4, KT_Z + 12, 0.1, { expr: 'shocked', cheer: 1 });
+    const k = ease(clamp01(t / 0.35)); smPut(KT.melon, -4, KT_Z + 12.3, 0.2 * Math.sin(T * 5), 6 + 4.6 * k); KT.melon.scale.setScalar(0.6 + 0.4 * k);
+    return smBoth(rig(SMLP(-4 + 3.0, 6.8, KT_Z + 27), SMLP(-4, 7.6, KT_Z + 12), 46)); },
+  // 9 WINDOW: two neighbours bowing behind a flower-box window
+  kt_window: (t, T) => { ktSet(T); const W0 = KT_Z + 30;
+    smPut(KT.wall, 0, W0, Math.PI);
+    ktBow(tGran, T, -1.4, W0 + 1.9, Math.PI, 0.25 + 0.25 * ease(clamp01(t / 0.5))); ktBow(tOldMan, T, 1.5, W0 + 2.1, Math.PI, 0.2 + 0.3 * ease(clamp01((t - 0.15) / 0.5)));
+    return smBoth(rig(SMLP(0.9, 6.4, W0 - 11.5 + t * 0.8), SMLP(0, 6.1, W0), 44)); },
+  // 10 BELLY: the hoodie starts to bulge
+  kt_belly: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T);
+    smJohn(T, 2, KT_Z + 16, -0.1, { expr: 'shocked' }); ktBelly(0.55 + 0.4 * ease(clamp01(t / 0.9)));
+    return smBoth(ktFace(0.15, 11.5, 42, 4.9)); },
+  // 11 ROUNDER: bigger, wobbling, camera shakes
+  kt_rounder: (t, T) => { ktSet(T); ktKing(T, { expr: 'laugh', laugh: 1 }); ktCrowd(T);
+    smJohn(T, 2, KT_Z + 16, -0.1, { expr: 'scared' }); ktBelly(0.95 + 0.4 * ease(clamp01(t / 0.5)) + 0.04 * Math.sin(T * 30));
+    const r = ktFace(-0.2, 11, 44, 4.9); r.p.x += 0.06 * Math.sin(T * 47); r.p.y += 0.06 * Math.sin(T * 39); return smBoth(r); },
+  // 12 SANK: John sits down on the red carpet, stuffed, the king behind him
+  kt_sank: (t, T) => { ktSet(T); ktKing(T, { expr: 'happy' }); ktCrowd(T);
+    smPut(KT.table, 5.2, KT_Z + 9, 0); KT.pizza.visible = false;
+    smJohn(T, 0, KT_Z + 12, 0, { expr: 'dizzy', sit: ease(clamp01(t / 0.6)) }); ktBelly(1.35, 3.9 - 1.5 * ease(clamp01(t / 0.6)));
+    return smBoth(rig(SMLP(1.6, 4.6, KT_Z + 26), SMLP(0, 4.8, KT_Z + 4), 48)); },
+  // 13 PLEASED: the king, very pleased
+  kt_pleased: (t, T) => { ktSet(T); ktKing(T, { expr: 'happy', laugh: t > 0.5 ? 1 : 0 });
+    return smBoth(smFit([tank], { az: 0.15, pad: 1.15, el: 3, fov: 40 })); },
+  // 14 CROWN: he lifts his crown and puts it on John's head
+  kt_crown: (t, T) => { ktSet(T); ktCrowd(T);
+    smJohn(T, 2.2, KT_Z + 6, Math.PI - 0.4, { expr: t > 1.2 ? 'shocked' : 'sad' }); ktBelly(1.2);
+    const k = ease(clamp01((t - 0.2) / 1.0)); ktKing(T, { expr: 'happy', crown: k <= 0 });
+    tank.updateWorldMatrix(true, true); const a = KT.crown.getWorldPosition(V(0, 0, 0)), b = jon.position.clone().add(V(0, 7.6, 0));
+    if (k > 0) { KT.crownJ.visible = true; KT.crownJ.position.copy(a).lerp(b, k); KT.crownJ.position.y += 2.5 * Math.sin(k * Math.PI); KT.crownJ.scale.setScalar(1 - 0.15 * k); }
+    return smBoth(smFit([tank, jon], { az: 0.75, pad: 1.05, el: 6, fov: 44 })); },
+  // 15 PUNCHLINE: John wears the crown... and the king eats the last pizza, then winks (last image is Tank's)
+  kt_eat: (t, T) => { ktSet(T); ktCrowd(T);
+    const chew = clamp01((t - 0.9) / 1.0); ktKing(T, { expr: t > 2.6 ? 'wink' : (t > 0.9 ? 'happyclosed' : 'happy'), crown: false, laugh: t > 2.6 ? 1 : 0 });
+    smJohn(T, -2.6, KT_Z + 6.5, 0.5, { expr: 'shocked' }); KT.crownJ.visible = true; KT.crownJ.position.copy(jon.position).add(V(0, 7.6, 0)); KT.crownJ.scale.setScalar(0.85);
+    tank.updateWorldMatrix(true, true); const h = KT.crown.getWorldPosition(V(0, 0, 0));
+    if (chew < 1) { KT.slice2.visible = true; KT.slice2.position.copy(h).add(V(0.4, -2.0, 1.7)); KT.slice2.rotation.set(0, 0, -Math.PI / 2); KT.slice2.scale.setScalar(1.3 * (1 - chew)); }
+    return smBoth(smFit([tank, jon], { az: 0.2, pad: 1.05, el: 3, fov: 42 })); },
 };
+// John's stuffed belly: size s, centre height y, in front of his chest
+function ktBelly(s, y = 3.9) { const p = jon.position, ry = jon.rotation.y, f = 0.25 + 0.9 * s;
+  KT.belly.visible = true; KT.belly.position.set(p.x + Math.sin(ry) * f, y, p.z + Math.cos(ry) * f); KT.belly.rotation.set(0, ry, 0); KT.belly.scale.setScalar(s); }
 Object.assign(SHOTS, SHOTSKT);
 
 // ===== frame driver

@@ -1,9 +1,215 @@
 {
- "duration": 5.65,
+ "duration": 24.33,
  "lines": [
-  {"i": 1, "shot": "kt_hook", "fx": null, "start": 0.0, "end": 1.55, "parts": [{"kind": "wide", "start": 0.0, "end": 1.55}]},
-  {"i": 2, "shot": "kt_john", "fx": null, "start": 1.55, "end": 2.8, "parts": [{"kind": "close", "start": 1.55, "end": 2.8}]},
-  {"i": 3, "shot": "kt_point", "fx": null, "start": 2.8, "end": 4.5, "parts": [{"kind": "wide", "start": 2.8, "end": 4.5}]},
-  {"i": 4, "shot": "kt_taste", "fx": null, "start": 4.5, "end": 5.65, "parts": [{"kind": "close", "start": 4.5, "end": 5.65}]}
+  {
+   "i": 1,
+   "shot": "kt_hook",
+   "fx": null,
+   "start": 0.0,
+   "end": 1.6,
+   "parts": [
+    {
+     "kind": "wide",
+     "start": 0.0,
+     "end": 1.6
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "shot": "kt_john",
+   "fx": null,
+   "start": 1.6,
+   "end": 2.9,
+   "parts": [
+    {
+     "kind": "close",
+     "start": 1.6,
+     "end": 2.9
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "shot": "kt_point",
+   "fx": null,
+   "start": 2.9,
+   "end": 4.35,
+   "parts": [
+    {
+     "kind": "wide",
+     "start": 2.9,
+     "end": 4.35
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "shot": "kt_taste",
+   "fx": null,
+   "start": 4.35,
+   "end": 5.33,
+   "parts": [
+    {
+     "kind": "close",
+     "start": 4.35,
+     "end": 5.33
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "shot": "kt_soup",
+   "fx": null,
+   "start": 5.33,
+   "end": 6.63,
+   "parts": [
+    {
+     "kind": "wide",
+     "start": 5.33,
+     "end": 6.63
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "shot": "kt_soupT",
+   "fx": null,
+   "start": 6.63,
+   "end": 7.77,
+   "parts": [
+    {
+     "kind": "close",
+     "start": 6.63,
+     "end": 7.77
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "shot": "kt_cake",
+   "fx": null,
+   "start": 7.77,
+   "end": 8.74,
+   "parts": [
+    {
+     "kind": "close",
+     "start": 7.77,
+     "end": 8.74
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "shot": "kt_melon",
+   "fx": null,
+   "start": 8.74,
+   "end": 10.28,
+   "parts": [
+    {
+     "kind": "wide",
+     "start": 8.74,
+     "end": 10.28
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "shot": "kt_window",
+   "fx": null,
+   "start": 10.28,
+   "end": 12.22,
+   "parts": [
+    {
+     "kind": "wide",
+     "start": 10.28,
+     "end": 12.22
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "shot": "kt_belly",
+   "fx": null,
+   "start": 12.22,
+   "end": 13.64,
+   "parts": [
+    {
+     "kind": "close",
+     "start": 12.22,
+     "end": 13.64
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "shot": "kt_rounder",
+   "fx": null,
+   "start": 13.64,
+   "end": 14.83,
+   "parts": [
+    {
+     "kind": "close",
+     "start": 13.64,
+     "end": 14.83
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "shot": "kt_sank",
+   "fx": null,
+   "start": 14.83,
+   "end": 16.96,
+   "parts": [
+    {
+     "kind": "wide",
+     "start": 14.83,
+     "end": 16.96
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "shot": "kt_pleased",
+   "fx": null,
+   "start": 16.96,
+   "end": 18.5,
+   "parts": [
+    {
+     "kind": "close",
+     "start": 16.96,
+     "end": 18.5
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "shot": "kt_crown",
+   "fx": null,
+   "start": 18.5,
+   "end": 20.455,
+   "parts": [
+    {
+     "kind": "wide",
+     "start": 18.5,
+     "end": 20.455
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "shot": "kt_eat",
+   "fx": null,
+   "start": 20.455,
+   "end": 24.33,
+   "parts": [
+    {
+     "kind": "close",
+     "start": 20.455,
+     "end": 24.33
+    }
+   ]
+  }
  ]
 }
