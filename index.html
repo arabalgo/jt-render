@@ -1940,6 +1940,7 @@ async function encodeVoice(muxer, buf, seconds) {
   await enc.flush(); enc.close(); if (failure) throw failure;
 }
 async function exportMP4(onProgress, voiceBuf) {
+  if (new URLSearchParams(location.search).get('noaudio')) voiceBuf = null;  // cloud: voice is muxed by ffmpeg
   const fps = 30, n = Math.ceil(TOTAL * fps), M = window.Mp4Muxer;
   let codec = 'avc1.640028';
   for (const c of ['avc1.640028', 'avc1.640032', 'avc1.4d0032']) {

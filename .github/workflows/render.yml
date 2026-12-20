@@ -37,9 +37,18 @@ jobs:
       - name: Render MP4
         run: |
           export CHROME_PATH=$(which google-chrome || which google-chrome-stable)
+          export JT_NOAUDIO=1
           python3 -u tools/render.py . episodes/${{ matrix.ep }} --mp4 --timeout 17000
+      - name: Add voice (loudnorm -16)
+        run: |
+          cd episodes/${{ matrix.ep }}
+          V=$(ls *.mp4 | head -1)
+          OFF=$(python3 -c "import json;t=open('episode.js',encoding='utf-8').read();e=json.loads(t[t.index('{'):t.rindex('}')+1]);print(e.get('audioOffset') or 0)")
+          mkdir -p ../../out
+          ffmpeg -y -v error -i "$V" -itsoffset "$OFF" -i voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest ../../out/${{ matrix.ep }}.mp4
+          ffmpeg -v error -i ../../out/${{ matrix.ep }}.mp4 -vf "fps=1/3,scale=180:-1,tile=6x2" -frames:v 1 ../../out/${{ matrix.ep }}-sheet.png
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.ep }}
-          path: episodes/${{ matrix.ep }}/*.mp4
+          path: out/*
           retention-days: 30
