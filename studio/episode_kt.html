@@ -1198,7 +1198,7 @@ const SHOTSKT = {
     smJohn(T, -1.0, KT_Z + 21.5, 0.2, { expr: 'scared', talk: 1 });
     return smBoth(ktFace(0.25, 7.5, 36)); },
   // 3 POINT: the king points one big paw at the royal pizza
-  kt_point: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug', point: ease(clamp01(t / 0.35)) }); ktCrowd(T, 6.5, KT_Z + 12, 3);
+  kt_point: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug', point: ease(clamp01(t / 0.35)) }); ktCrowd(T, 6.5, KT_Z + 14, 6);
     smPut(KT.table, 5.5, KT_Z + 6, 0);
     return smBoth(smFit([tank, KT.table], { az: 0.45, pad: 1.0, el: 5, fov: 44 })); },
   // 4 TASTE: John takes a bite, the king watches
@@ -1212,7 +1212,7 @@ const SHOTSKT = {
     smPut(KT.table, 5.5, KT_Z + 6, 0); KT.pizza.visible = false; smPut(KT.soup, 5.5, KT_Z + 6, 0, 3.55);
     return smBoth(smFit([tank, KT.table], { az: -0.12, pad: 0.95, el: 4, fov: 42 })); },
   // 6 SOUP TASTE: John tips the bowl up
-  kt_soupT: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T, 6.5, KT_Z + 11);
+  kt_soupT: (t, T) => { ktSet(T); ktKing(T, { expr: 'smug' }); ktCrowd(T, 6.5, KT_Z + 14, 6);
     smJohn(T, 6.5, KT_Z + 11, -0.1, { expr: t > 0.5 ? 'happyclosed' : 'worried' });
     const up = ease(clamp01(t / 0.4)); smPut(KT.soup, 6.5 + 0.1, KT_Z + 11 + 1.5, 0, 3.6 + 1.6 * up); KT.soup.rotation.x = -0.6 * up;
     return smBoth(ktFace(-0.3, 9, 40, 5.7)); },
