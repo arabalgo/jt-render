@@ -880,6 +880,54 @@ function makeAnimal(kind, color) {
   if (a.tail === 'puff') { const t = new THREE.Mesh(new THREE.SphereGeometry(0.25, 8, 6), M('#ffffff')); tail.add(t); }
   return { g, body, legs, h: by + Hh * 0.45 + hs * 0.5 };
 }
+// TANK: John's bodybuilder bulldog, upright, built from the character bible (three/jon.js makeTank spec).
+// Unit size: about 2.7 tall at scale 1, so the usual dog scale 2.3 makes him a bit taller and twice as wide as John.
+function makeTank() {
+  const FUR = '#b06a3b', CREAM = '#f6efe4', BROW = '#4a2a16', EAR = '#8e5530', IRIS = '#3a2416';
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const mat = c => new THREE.MeshLambertMaterial({ color: c });
+  const sph = (p, r, c, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 16), typeof c === 'string' ? mat(c) : c); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; m.receiveShadow = true; p.add(m); return m; };
+  const rbx = (p, w, h, d, c, x, y, z, r = 0.08) => { const m = new THREE.Mesh(roundedBoxGeo(w, h, d, Math.min(r, Math.min(w, h, d) * 0.45)), mat(c)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; p.add(m); return m; };
+  // short thick hind legs with white paws
+  const legs = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.34, 0.6, 0); body.add(p);
+    rbx(p, 0.42, 0.52, 0.46, FUR, 0, -0.28, 0, 0.14); rbx(p, 0.48, 0.16, 0.6, CREAM, 0, -0.52, 0.06, 0.07); return p; });
+  // barrel chest, leaning forward like a bodybuilder
+  const torso = new THREE.Group(); torso.position.set(0, 0.62, 0); torso.rotation.x = 0.1; body.add(torso);
+  sph(torso, 1, FUR, 0, 0.66, 0, 0.88, 0.8, 0.62);
+  sph(torso, 1, CREAM, 0, 0.6, 0.3, 0.52, 0.64, 0.36);   // white chest plate
+  const ab = mat('#cdbf9f');
+  [[0, 0.62, 0.035, 0.9], [0, 0.96, 0.4, 0.035], [0, 0.72, 0.44, 0.035], [0, 0.48, 0.4, 0.035], [0, 0.26, 0.3, 0.035]].forEach(([x, y, w, h]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), ab); m.position.set(x, y, 0.66); torso.add(m); });
+  // collar with silver spikes
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.1, 10, 28), mat('#1c1c1c')); collar.rotation.x = Math.PI / 2; collar.position.set(0, 1.42, 0.02); torso.add(collar);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, c = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.18, 6), mat('#d9d9d9'));
+    c.position.set(Math.sin(a) * 0.54, 1.42, Math.cos(a) * 0.54 + 0.02); c.rotation.set(Math.cos(a) * Math.PI / 2, 0, -Math.sin(a) * Math.PI / 2); torso.add(c); }
+  // gorilla arms: huge shoulders, bulging forearms, white fists near the knees
+  const arms = [-1, 1].map(s => { sph(torso, 0.44, FUR, s * 0.86, 1.12, 0.02);
+    const p = new THREE.Group(); p.position.set(s * 0.98, 1.08, 0.04); torso.add(p);
+    sph(p, 0.3, FUR, 0, -0.34, 0, 1, 1.3, 1); sph(p, 0.38, FUR, s * 0.04, -0.82, 0.04, 1, 1.35, 1); sph(p, 0.3, CREAM, s * 0.04, -1.24, 0.06);
+    p.rotation.z = s * 0.16; return p; });
+  // head
+  const head = new THREE.Group(); head.position.set(0, 2.18, 0.12); body.add(head);
+  rbx(head, 1.02, 0.86, 0.84, FUR, 0, 0, 0, 0.3);
+  rbx(head, 0.17, 0.62, 0.06, CREAM, 0, 0.12, 0.41, 0.05);                            // blaze down the middle
+  [-1, 1].forEach(s => {
+    const ear = rbx(head, 0.16, 0.42, 0.32, EAR, s * 0.56, 0.12, -0.02, 0.07); ear.rotation.z = s * 0.55;
+    sph(head, 0.15, '#ffffff', s * 0.24, 0.06, 0.4, 1, 0.9, 0.5);                       // eye white
+    sph(head, 0.085, IRIS, s * 0.22, 0.05, 0.46, 1, 1, 0.5);                            // iris
+    sph(head, 0.028, '#ffffff', s * 0.2, 0.09, 0.5);                                    // shine
+    const b = rbx(head, 0.34, 0.09, 0.08, BROW, s * 0.25, 0.24, 0.44, 0.04); b.rotation.z = -s * 0.32;   // thick angled brows
+    sph(head, 0.17, CREAM, s * 0.16, -0.26, 0.38, 1.05, 0.85, 0.7);                     // jowls
+  });
+  sph(head, 0.26, CREAM, 0, -0.18, 0.4, 1.35, 0.75, 0.7);                               // muzzle
+  sph(head, 0.11, '#111111', 0, -0.06, 0.58, 1.3, 0.85, 0.8);                           // nose
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.035, 0.03), mat('#333333')); mouth.position.set(0, -0.32, 0.6); head.add(mouth);
+  const tail = rbx(body, 0.16, 0.26, 0.16, FUR, 0, 0.95, -0.6, 0.06); tail.rotation.x = -0.6;
+  const brows = head.children.filter(m => m.material && m.material.color && m.material.color.getHexString() === BROW.slice(1));
+  return { g, body, legs: [legs[0], legs[1], arms[0], arms[1]], h: 2.7,
+    update(spec, p, lt) { torso.scale.set(1 + Math.sin(lt * 2.4) * 0.012, 1, 1 + Math.sin(lt * 2.4) * 0.012);      // breathing
+      head.rotation.z = Math.sin(lt * 1.3) * 0.04; brows.forEach((b, i) => b.position.y = 0.24 + Math.max(0, Math.sin(lt * 0.9 + i * 0.2)) * 0.03); } };
+}
 function makeFrogProp(color) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body); const c = color || '#4fc34a';
   addBox(body, 1.4, 0.8, 1.6, c, 0, 0.5, 0); addBox(body, 1.2, 0.3, 1.2, '#c9f2a0', 0, 0.2, 0.2);
@@ -1076,7 +1124,7 @@ function makePoster(spec) {
   return { g, body, legs: [], h: ph };
 }
 const PROP_MAKERS = {
-  cat: c => makeAnimal('cat', c), dog: c => makeAnimal('dog', c), mouse: c => makeAnimal('mouse', c), bunny: c => makeAnimal('bunny', c),
+  cat: c => makeAnimal('cat', c), dog: c => (String(c).toLowerCase() === '#b06a3b' ? makeTank() : makeAnimal('dog', c)), tank: () => makeTank(), mouse: c => makeAnimal('mouse', c), bunny: c => makeAnimal('bunny', c),
   frog: makeFrogProp, car: makeCar, gift: makeGift, orb: makeOrb, bed: makeBed, chair: makeChair, bench: makeBench, ball: makeBall,
   tv: (c, s) => makeTV(s), cups: (c, s) => makeCups(s), poster: (c, s) => makePoster(s),
 };
@@ -1784,7 +1832,7 @@ function drawCaptions(T) {
   const word = cur.w.replace(/^["“]|["”]$/g, '').toLowerCase();
   ctx.save(); ctx.translate(W / 2, H * 0.665); ctx.scale(s, s);
   let size = 96; ctx.font = `900 ${size}px ${CAP_FONT}`; const mw = ctx.measureText(word).width; if (mw > 900) size *= 900 / mw;
-  drawStrokeText(word, 0, 0, size, '#fff35a', 900, 20); ctx.restore();
+  drawStrokeText(word, 0, 0, size, '#ffffff', 900, 20); ctx.restore();   // rule: white with black outline
 }
 function drawHandleIcon(x, y, s, alpha) {
   ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = '#fff'; ctx.lineWidth = s * 0.09;

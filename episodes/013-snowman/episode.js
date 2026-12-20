@@ -21,31 +21,192 @@ window.EPISODE = {
     {
       "type": "ground",
       "at": [0, 0],
-      "size": [300, 300],
+      "size": [400, 400],
       "kind": "grass",
       "color": "#f4f8ff"
     },
     {
-      "type": "tree",
-      "at": [-30, -14],
-      "h": 26
+      "type": "ground",
+      "at": [0, -20],
+      "size": [220, 10],
+      "kind": "asphalt",
+      "layer": 2
     },
     {
-      "type": "tree",
-      "at": [34, -10],
-      "h": 24
+      "type": "ground",
+      "at": [0, -28],
+      "size": [220, 6],
+      "kind": "concrete",
+      "layer": 2
     },
     {
-      "type": "tree",
-      "at": [-48, -30],
-      "h": 28
+      "type": "ground",
+      "at": [0, 16],
+      "size": [60, 6],
+      "kind": "concrete",
+      "layer": 2
+    },
+    {
+      "type": "shop",
+      "at": [-40, -40],
+      "w": 16,
+      "d": 10,
+      "h": 13,
+      "brick": true,
+      "sign": "BAKERY",
+      "signColor": "#7a2e2e",
+      "awning": "#d94b4b"
+    },
+    {
+      "type": "shop",
+      "at": [-20, -40],
+      "w": 14,
+      "d": 10,
+      "h": 12,
+      "color": "#f3d9a8",
+      "sign": "TOYS",
+      "signColor": "#2b5fae",
+      "awning": "#3f8fea"
+    },
+    {
+      "type": "clocktower",
+      "at": [2, -46],
+      "w": 11,
+      "h": 32,
+      "time": "4:20"
+    },
+    {
+      "type": "shop",
+      "at": [22, -40],
+      "w": 14,
+      "d": 10,
+      "h": 12,
+      "color": "#cfe6d6",
+      "sign": "BOOKS",
+      "signColor": "#2f6b45",
+      "awning": "#4fae4a"
+    },
+    {
+      "type": "shop",
+      "at": [42, -40],
+      "w": 16,
+      "d": 10,
+      "h": 13,
+      "brick": true,
+      "sign": "CAFE",
+      "signColor": "#3a2a20",
+      "awning": "#e8a33a"
     },
     {
       "type": "house",
-      "at": [0, -34],
-      "w": 30,
+      "at": [-62, -36],
+      "w": 14,
+      "d": 10,
+      "h": 7
+    },
+    {
+      "type": "house",
+      "at": [64, -36],
+      "w": 14,
+      "d": 10,
+      "h": 7
+    },
+    {
+      "type": "building",
+      "at": [-30, -80],
+      "w": 26,
       "d": 16,
-      "h": 14
+      "h": 26
+    },
+    {
+      "type": "building",
+      "at": [34, -84],
+      "w": 24,
+      "d": 16,
+      "h": 30
+    },
+    {
+      "type": "streetlight",
+      "at": [-30, -26]
+    },
+    {
+      "type": "streetlight",
+      "at": [-10, -26]
+    },
+    {
+      "type": "streetlight",
+      "at": [12, -26]
+    },
+    {
+      "type": "streetlight",
+      "at": [32, -26]
+    },
+    {
+      "type": "tree",
+      "at": [-34, -6],
+      "scale": 3.2,
+      "color": "#e9f1fb"
+    },
+    {
+      "type": "tree",
+      "at": [36, -4],
+      "scale": 3.0,
+      "color": "#e9f1fb"
+    },
+    {
+      "type": "tree",
+      "at": [-52, 8],
+      "scale": 3.4,
+      "color": "#e9f1fb"
+    },
+    {
+      "type": "tree",
+      "at": [54, 10],
+      "scale": 3.2,
+      "color": "#e9f1fb"
+    },
+    {
+      "type": "bush",
+      "at": [-22, 12],
+      "scale": 1.5
+    },
+    {
+      "type": "bush",
+      "at": [24, 12],
+      "scale": 1.5
+    },
+    {
+      "type": "bush",
+      "at": [-40, 18],
+      "scale": 1.7
+    },
+    {
+      "type": "fence",
+      "at": [-30, 20],
+      "length": 24
+    },
+    {
+      "type": "fence",
+      "at": [30, 20],
+      "length": 24
+    },
+    {
+      "type": "cloud",
+      "at": [-40, -120],
+      "y": 46,
+      "scale": 7
+    },
+    {
+      "type": "cloud",
+      "at": [30, -130],
+      "y": 54,
+      "scale": 9
+    },
+    {
+      "type": "cloud",
+      "at": [80, -110],
+      "y": 40,
+      "scale": 6
     },
     {
       "type": "tree",

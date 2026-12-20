@@ -15,7 +15,13 @@ window.EPISODE = {
       "h": 15,
       "floor": "wood",
       "floorColor": "#c9a272",
-      "wall": "#f3e6d0"
+      "wall": "#f3e6d0",
+      "windows": [
+        { "wall": "back", "x": -16, "y": 8, "w": 9, "h": 6 },
+        { "wall": "back", "x": 16, "y": 8, "w": 9, "h": 6 },
+        { "wall": "left", "x": 0, "y": 8, "w": 10, "h": 6 }
+      ],
+      "door": { "wall": "right", "x": -6 }
     },
     {
       "type": "ground",
@@ -23,6 +29,40 @@ window.EPISODE = {
       "size": [400, 400],
       "kind": "grass",
       "layer": 0
+    },
+    {
+      "type": "wallclock",
+      "at": [0, -19.6],
+      "y": 11,
+      "r": 1.6,
+      "time": "4:20"
+    },
+    {
+      "type": "bush",
+      "at": [-25, -16],
+      "scale": 1.6,
+      "color": "#4f9e46"
+    },
+    {
+      "type": "bush",
+      "at": [25, -16],
+      "scale": 1.6,
+      "color": "#4f9e46"
+    },
+    {
+      "type": "flowers",
+      "at": [-16, -18],
+      "size": [6, 1.4]
+    },
+    {
+      "type": "flowers",
+      "at": [16, -18],
+      "size": [6, 1.4]
+    },
+    {
+      "type": "bench",
+      "at": [-22, 6],
+      "rot": 90
     },
     {
       "type": "bench",

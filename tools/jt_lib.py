@@ -82,19 +82,44 @@ class Story:
 
 # worlds -------------------------------------------------------------
 def room(floor="wood", fc="#c9a272", wall="#f3e6d0", extra=()):
-    return [{"type": "room", "at": [0, 0], "w": 56, "d": 40, "h": 15, "floor": floor, "floorColor": fc, "wall": wall},
-            {"type": "ground", "at": [0, 0], "size": [400, 400], "kind": "grass", "layer": 0}] + list(extra)
+    # a lived-in room: windows with sky, clock, shelves, plants (was an empty box)
+    return [{"type": "room", "at": [0, 0], "w": 56, "d": 40, "h": 15, "floor": floor, "floorColor": fc, "wall": wall,
+             "windows": [{"wall": "back", "x": -16, "y": 8, "w": 9, "h": 6}, {"wall": "back", "x": 16, "y": 8, "w": 9, "h": 6},
+                         {"wall": "left", "x": 0, "y": 8, "w": 10, "h": 6}],
+             "door": {"wall": "right", "x": -6}},
+            {"type": "ground", "at": [0, 0], "size": [400, 400], "kind": "grass", "layer": 0},
+            {"type": "wallclock", "at": [0, -19.6], "y": 11, "r": 1.6, "time": "4:20"},
+            {"type": "bush", "at": [-25, -16], "scale": 1.6, "color": "#4f9e46"}, {"type": "bush", "at": [25, -16], "scale": 1.6, "color": "#4f9e46"},
+            {"type": "flowers", "at": [-16, -18], "size": [6, 1.4]}, {"type": "flowers", "at": [16, -18], "size": [6, 1.4]},
+            {"type": "bench", "at": [-22, 6], "rot": 90}] + list(extra)
+
+def _town(snowy=False):
+    g = "#f4f8ff" if snowy else None
+    leaf = "#e9f1fb" if snowy else None
+    w = [{"type": "ground", "at": [0, 0], "size": [400, 400], "kind": "grass", **({"color": g} if g else {})},
+         {"type": "ground", "at": [0, -20], "size": [220, 10], "kind": "asphalt", "layer": 2},
+         {"type": "ground", "at": [0, -28], "size": [220, 6], "kind": "concrete", "layer": 2},
+         {"type": "ground", "at": [0, 16], "size": [60, 6], "kind": "concrete", "layer": 2},
+         {"type": "shop", "at": [-40, -40], "w": 16, "d": 10, "h": 13, "brick": True, "sign": "BAKERY", "signColor": "#7a2e2e", "awning": "#d94b4b"},
+         {"type": "shop", "at": [-20, -40], "w": 14, "d": 10, "h": 12, "color": "#f3d9a8", "sign": "TOYS", "signColor": "#2b5fae", "awning": "#3f8fea"},
+         {"type": "clocktower", "at": [2, -46], "w": 11, "h": 32, "time": "4:20"},
+         {"type": "shop", "at": [22, -40], "w": 14, "d": 10, "h": 12, "color": "#cfe6d6", "sign": "BOOKS", "signColor": "#2f6b45", "awning": "#4fae4a"},
+         {"type": "shop", "at": [42, -40], "w": 16, "d": 10, "h": 13, "brick": True, "sign": "CAFE", "signColor": "#3a2a20", "awning": "#e8a33a"},
+         {"type": "house", "at": [-62, -36], "w": 14, "d": 10, "h": 7}, {"type": "house", "at": [64, -36], "w": 14, "d": 10, "h": 7},
+         {"type": "building", "at": [-30, -80], "w": 26, "d": 16, "h": 26}, {"type": "building", "at": [34, -84], "w": 24, "d": 16, "h": 30},
+         {"type": "streetlight", "at": [-30, -26]}, {"type": "streetlight", "at": [-10, -26]}, {"type": "streetlight", "at": [12, -26]}, {"type": "streetlight", "at": [32, -26]},
+         {"type": "tree", "at": [-34, -6], "scale": 3.2, **({"color": leaf} if leaf else {})}, {"type": "tree", "at": [36, -4], "scale": 3.0, **({"color": leaf} if leaf else {})},
+         {"type": "tree", "at": [-52, 8], "scale": 3.4, **({"color": leaf} if leaf else {})}, {"type": "tree", "at": [54, 10], "scale": 3.2, **({"color": leaf} if leaf else {})},
+         {"type": "bush", "at": [-22, 12], "scale": 1.5}, {"type": "bush", "at": [24, 12], "scale": 1.5}, {"type": "bush", "at": [-40, 18], "scale": 1.7},
+         {"type": "fence", "at": [-30, 20], "length": 24}, {"type": "fence", "at": [30, 20], "length": 24},
+         {"type": "cloud", "at": [-40, -120], "y": 46, "scale": 7}, {"type": "cloud", "at": [30, -130], "y": 54, "scale": 9}, {"type": "cloud", "at": [80, -110], "y": 40, "scale": 6}]
+    if not snowy:
+        w += [{"type": "flowers", "at": [-14, 14], "size": [6, 2]}, {"type": "flowers", "at": [14, 14], "size": [6, 2]}, {"type": "car", "at": [-24, -20], "rot": 90}]
+    return w
 
 def yard(extra=()):
-    return [{"type": "ground", "at": [0, 0], "size": [300, 300], "kind": "grass"},
-            {"type": "ground", "at": [0, 14], "size": [60, 8], "kind": "concrete", "layer": 2},
-            {"type": "house", "at": [0, -26], "w": 34, "d": 18, "h": 16, "color": "#f2e2c4"},
-            {"type": "fence", "at": [0, 22], "length": 70},
-            {"type": "tree", "at": [-30, -8], "h": 24}, {"type": "tree", "at": [32, -6], "h": 22},
-            {"type": "flowers", "at": [-14, 12], "size": [6, 6]}, {"type": "flowers", "at": [16, 12], "size": [6, 6]},
-            {"type": "building", "at": [-70, -70], "h": 22, "w": 30, "d": 20}] + list(extra)
+    # a busy little town street behind the scene (shops, clock tower, trees, lamps, clouds)
+    return _town() + list(extra)
 
 def snow(extra=()):
-    return [{"type": "ground", "at": [0, 0], "size": [300, 300], "kind": "grass", "color": "#f4f8ff"},
-            {"type": "tree", "at": [-30, -14], "h": 26}, {"type": "tree", "at": [34, -10], "h": 24},
-            {"type": "tree", "at": [-48, -30], "h": 28}, {"type": "house", "at": [0, -34], "w": 30, "d": 16, "h": 14}] + list(extra)
+    return _town(snowy=True) + list(extra)
