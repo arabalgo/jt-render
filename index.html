@@ -52,7 +52,9 @@
 // =====================================================================
 //  CORE
 // =====================================================================
-const W = 1080, H = 1920;
+const AR169 = new URLSearchParams(location.search).get('ar') === '169';
+const W = AR169 ? 1920 : 1080, H = AR169 ? 1080 : 1920;
+{ const cv = document.getElementById('out'); cv.width = W; cv.height = H; if (AR169) cv.style.aspectRatio = '16/9'; }
 // colors are written as normal (sRGB) hex codes; convert them so the sRGB output shows them exactly as written
 const _setStyle = THREE.Color.prototype.setStyle;
 THREE.Color.prototype.setStyle = function (style) { _setStyle.call(this, style); return this.convertSRGBToLinear(); };
@@ -604,7 +606,7 @@ function drawFace(c, f, expr, skin, blink, brow0) {
 function makeChar(cfg0) {
   const cfg = Object.assign({ skin: '#f2c9a0', shirt: { color: '#3b6fd8' }, pants: { color: '#2f4a73' }, hair: { style: 'messy', color: '#4a2f1c' },
     hat: null, face: { eyes: 'dots' }, coat: null, accessories: [], accessoryColors: {} }, cfg0);
-  const tall = !!cfg.tall, legLen = tall ? 3.3 : 2, torsoH = tall ? 2.5 : 2, armLen = tall ? 2.8 : 2;
+  const tall = !!cfg.tall, legLen = tall ? 3.3 : 2, torsoH = tall ? 2.5 : 2, armLen = (tall ? 2.8 : 2) * (cfg.armScale || 1);
   const matCache = {}, allMats = [];
   const keep = m => { allMats.push(m); return m; };
   const mk = c => matCache[c] || (matCache[c] = keep(new THREE.MeshLambertMaterial({ color: c })));
@@ -1124,9 +1126,42 @@ function makePoster(spec) {
   m.position.y = ph / 2; m.position.z = 0.06; m.rotation.z = spec.tilt != null ? spec.tilt : 0.03; body.add(m);
   return { g, body, legs: [], h: ph };
 }
+// hologram icons (golden fist / paper / scissors / question mark / rock), billboard sprite. spec: {type:'icon', kind, state:'gold'|'cracked'|'grey', scale}
+function makeIcon(spec) {
+  const kind = spec.kind || 'question', state = spec.state || 'gold';
+  const cv = document.createElement('canvas'); cv.width = cv.height = 512; const g = cv.getContext('2d');
+  const gold = state === 'grey' ? ['#cfcfcf', '#8a8a8a', '#5c5c5c'] : ['#fff3a8', '#ffc21a', '#c98a00'];
+  const gr = g.createLinearGradient(0, 60, 0, 460); gr.addColorStop(0, gold[0]); gr.addColorStop(0.5, gold[1]); gr.addColorStop(1, gold[2]);
+  g.translate(256, 256); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.shadowColor = state === 'grey' ? 'rgba(120,120,120,0.6)' : 'rgba(255,200,40,0.95)'; g.shadowBlur = 38;
+  g.fillStyle = gr; g.strokeStyle = gold[2]; g.lineWidth = 10;
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.stroke(); };
+  if (kind === 'fist') { rr(-120, -50, 240, 190, 60); for (let i = 0; i < 4; i++) rr(-120 + i * 62, -110, 58, 90, 28); rr(-170, -10, 80, 120, 36); }
+  else if (kind === 'paper') { rr(-110, 10, 220, 160, 50); for (let i = 0; i < 4; i++) rr(-112 + i * 60, -170 + (i === 1 || i === 2 ? -30 : 0), 52, 230, 26); rr(-190, 30, 90, 56, 28); }
+  else if (kind === 'scissors') { g.save(); g.rotate(-0.42); rr(-24, -190, 48, 250, 22); g.restore(); g.save(); g.rotate(0.42); rr(-24, -190, 48, 250, 22); g.restore();
+    [-70, 70].forEach(x => { g.beginPath(); g.arc(x, 120, 54, 0, 7); g.stroke(); g.lineWidth = 22; g.stroke(); g.lineWidth = 10; }); g.fillStyle = gold[2]; g.beginPath(); g.arc(0, 0, 18, 0, 7); g.fill(); }
+  else if (kind === 'rock') { g.beginPath(); g.moveTo(-100, 80); g.lineTo(-130, -10); g.lineTo(-60, -90); g.lineTo(60, -100); g.lineTo(130, -20); g.lineTo(100, 80); g.closePath(); g.fill(); g.stroke(); }
+  else { g.font = '900 360px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText('?', 0, 10); g.fillText('?', 0, 10); }
+  if (state === 'cracked') { g.shadowBlur = 0; g.strokeStyle = '#2a1a00'; g.lineWidth = 9; g.beginPath(); g.moveTo(-10, -170); g.lineTo(18, -90); g.lineTo(-26, -20); g.lineTo(22, 60); g.lineTo(-6, 150); g.stroke(); }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }));
+  const sz = 4.2; sp.scale.set(sz, sz, 1); sp.position.y = sz / 2;
+  const grp = new THREE.Group(), body = new THREE.Group(); grp.add(body); body.add(sp);
+  return { g: grp, body, legs: [], h: sz };
+}
+// golden circle on the ground (THE LAW). spec: {type:'ring', scale}
+function makeRing(spec) {
+  const grp = new THREE.Group(), body = new THREE.Group(); grp.add(body);
+  const m = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.4, 48), new THREE.MeshBasicMaterial({ color: '#ffd23a', transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.09; body.add(m);
+  const m2 = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48), new THREE.MeshBasicMaterial({ color: '#ffe680', transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
+  m2.rotation.x = -Math.PI / 2; m2.position.y = 0.08; body.add(m2);
+  return { g: grp, body, legs: [], h: 0.2 };
+}
 const PROP_MAKERS = {
   cat: c => makeAnimal('cat', c), dog: (c, s) => ((s && s.tank) || String(c).toLowerCase() === '#b06a3b' ? makeTank(c) : makeAnimal('dog', c)), tank: c => makeTank(c), mouse: c => makeAnimal('mouse', c), bunny: c => makeAnimal('bunny', c),
   frog: makeFrogProp, car: makeCar, gift: makeGift, orb: makeOrb, bed: makeBed, chair: makeChair, bench: makeBench, ball: makeBall,
+  icon: (c, s) => makeIcon(s), ring: (c, s) => makeRing(s),
   tv: (c, s) => makeTV(s), cups: (c, s) => makeCups(s), poster: (c, s) => makePoster(s),
 };
 const propPool = {}, propNow = [];
@@ -1147,7 +1182,7 @@ function placeProps(sc, LT0, P0) {
   Object.values(propPool).forEach(o => o.g.visible = false); propNow.length = 0;
   (sc.props || []).forEach((spec, i) => {
     const [p, lt] = frz(spec, P0, LT0, pdur);
-    const o = getProp(sc.index + ':' + i + ':' + spec.type + ':' + (spec.text || '') + ':' + (spec.color || ''), spec);
+    const o = getProp(sc.index + ':' + i + ':' + spec.type + ':' + (spec.text || '') + ':' + (spec.color || '') + ':' + (spec.kind || '') + (spec.state || ''), spec);
     const from = xz(spec.at || [0, 0]), to = spec.to ? xz(spec.to) : from, sa = spec.startAt || 0, mp = spec.to ? clamp01((p - sa) / ((spec.until || 1) - sa)) : 0;
     const x = lerp(from[0], to[0], mp), z = lerp(from[1], to[1], mp);
     let yaw = typeof spec.rot === 'number' ? spec.rot * D2R : Array.isArray(spec.rot) ? lerp(spec.rot[0], spec.rot[1], ease(clamp01(p * 1.4))) * D2R : 0;
@@ -2139,7 +2174,7 @@ async function postBack(name, blob) { await fetch('/__save/' + name, { method: '
 async function runSheet(spec) {
   await (document.fonts ? document.fonts.ready : Promise.resolve()); await new Promise(r => setTimeout(r, 400));
   const times = spec === 'scenes' ? SCENES.map(s => s.start + (s.end - s.start) * 0.55) : spec.split(',').map(Number).filter(n => isFinite(n));
-  const cols = Math.min(6, times.length), tw = 270, th = 480, rows = Math.ceil(times.length / cols);
+  const cols = Math.min(AR169 ? 3 : 6, times.length), tw = AR169 ? 640 : 270, th = AR169 ? 360 : 480, rows = Math.ceil(times.length / cols);
   const sh = document.createElement('canvas'); sh.width = cols * tw; sh.height = rows * (th + 34); const g = sh.getContext('2d');
   g.fillStyle = '#111'; g.fillRect(0, 0, sh.width, sh.height);
   times.forEach((t, i) => { renderFrame(t); const x = (i % cols) * tw, y = Math.floor(i / cols) * (th + 34);
