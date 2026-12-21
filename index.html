@@ -2044,7 +2044,7 @@ async function encodeVoice(muxer, buf, seconds) {
 }
 async function exportMP4(onProgress, voiceBuf) {
   if (new URLSearchParams(location.search).get('noaudio')) voiceBuf = null;  // cloud: voice is muxed by ffmpeg
-  const fps = 30, n = Math.ceil(TOTAL * fps), M = window.Mp4Muxer;
+  const fps = 30, M = window.Mp4Muxer, _q = new URLSearchParams(location.search), i0 = Math.round(+(_q.get('t0') || 0) * fps), n = _q.get('t1') ? Math.min(Math.ceil(TOTAL * fps), Math.round(+_q.get('t1') * fps)) : Math.ceil(TOTAL * fps);
   let codec = 'avc1.640028';
   for (const c of ['avc1.640028', 'avc1.640032', 'avc1.4d0032']) {
     const sup = await VideoEncoder.isConfigSupported({ codec: c, width: W, height: H, bitrate: 12e6, framerate: fps });
@@ -2059,12 +2059,12 @@ async function exportMP4(onProgress, voiceBuf) {
   enc.configure({ codec, width: W, height: H, bitrate: 12e6, framerate: fps });
   if (playing) stop();
   if (viewMode !== 'story') { viewMode = 'story'; charBtn.textContent = 'Character sheet'; }
-  for (let i = 0; i < n; i++) {
+  for (let i = i0; i < n; i++) {
     T = i / fps; renderFrame(T);
-    const frame = new VideoFrame(out, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
-    enc.encode(frame, { keyFrame: i % 60 === 0 }); frame.close();
+    const frame = new VideoFrame(out, { timestamp: Math.round((i - i0) * 1e6 / fps), duration: Math.round(1e6 / fps) });
+    enc.encode(frame, { keyFrame: (i - i0) % 60 === 0 }); frame.close();
     if (failure) throw failure;
-    if (i % 15 === 14) { await enc.flush(); if (onProgress) onProgress((i + 1) / n); }
+    if (i % 15 === 14) { await enc.flush(); if (onProgress) onProgress((i + 1 - i0) / (n - i0)); }
   }
   await enc.flush(); enc.close(); muxer.finalize();
   if (failure) throw failure;

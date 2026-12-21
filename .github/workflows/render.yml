@@ -2,62 +2,61 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      episodes:
-        description: "episode folders, comma separated (empty = all)"
-        required: false
-        default: ""
-  push:
-    paths: ["episodes/**/episode.js", "index.html", "character.js"]
-
+      episode: {description: "episode folder name", default: "020-tag-zip"}
+      total: {description: "total seconds (rounded up to 15)", default: "180"}
 jobs:
-  list:
+  plan:
     runs-on: ubuntu-latest
     outputs:
-      eps: ${{ steps.l.outputs.eps }}
+      starts: ${{ steps.m.outputs.starts }}
     steps:
-      - uses: actions/checkout@v4
-      - id: l
+      - id: m
         run: |
-          if [ -n "${{ github.event.inputs.episodes }}" ]; then
-            python3 -c "import json,sys;print('eps='+json.dumps([e.strip() for e in sys.argv[1].split(',') if e.strip()]))" "${{ github.event.inputs.episodes }}" >> $GITHUB_OUTPUT
-          else
-            python3 -c "import json,os;print('eps='+json.dumps(sorted(d for d in os.listdir('episodes') if os.path.isfile(os.path.join('episodes',d,'voice.mp3')))))" >> $GITHUB_OUTPUT
-          fi
-
-  render:
-    needs: list
+          python3 - <<'P' >> $GITHUB_OUTPUT
+          import json,os
+          t=int("${{ inputs.total }}")
+          print("starts="+json.dumps(list(range(0,t,15))))
+          P
+  chunk:
+    needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 20
       matrix:
-        ep: ${{ fromJson(needs.list.outputs.eps) }}
+        t0: ${{ fromJson(needs.plan.outputs.starts) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Render MP4
+      - name: render chunk
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          JT_GPU_FLAGS: --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader
+          JT_AR: "1"
+          JT_NOAUDIO: "1"
+          JT_T0: ${{ matrix.t0 }}
         run: |
-          export CHROME_PATH=$(which google-chrome || which google-chrome-stable)
-          export JT_NOAUDIO=1
-          python3 -u tools/render.py . episodes/${{ matrix.ep }} --mp4 --timeout 17000
-      - name: Add voice (loudnorm -16)
-        run: |
-          cd episodes/${{ matrix.ep }}
-          V=$(ls *.mp4 | head -1)
-          OFF=$(python3 -c "import json;t=open('episode.js',encoding='utf-8').read();e=json.loads(t[t.index('{'):t.rindex('}')+1]);print(e.get('audioOffset') or 0)")
-          mkdir -p ../../out
-          ffmpeg -y -v error -i "$V" -itsoffset "$OFF" -i voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest ../../out/${{ matrix.ep }}.mp4
-          ffmpeg -v error -i ../../out/${{ matrix.ep }}.mp4 -vf "fps=1/3,scale=180:-1,tile=6x2" -frames:v 1 ../../out/${{ matrix.ep }}-sheet.png
+          export JT_T1=$((JT_T0+15))
+          python3 tools/render.py . episodes/${{ inputs.episode }} --mp4 --timeout 3000
+          mv episodes/${{ inputs.episode }}/*.mp4 chunk.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.ep }}
-          path: out/*
-          retention-days: 30
-      - name: Keep silent video if voice step failed
-        if: failure()
-        uses: actions/upload-artifact@v4
+          name: chunk-${{ matrix.t0 }}
+          path: chunk.mp4
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: parts}
+      - name: join and add voice
+        run: |
+          ls parts
+          for d in $(ls parts | sort -t- -k2 -n); do echo "file 'parts/$d/chunk.mp4'" >> list.txt; done
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy joined.mp4
+          ffmpeg -y -v error -i joined.mp4 -i episodes/${{ inputs.episode }}/voice.mp3 -map 0:v -map 1:a -c:v libx264 -crf 23 -preset fast -c:a aac -b:a 160k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest final.mp4
+      - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.ep }}-silent
-          path: episodes/${{ matrix.ep }}/*.mp4
-          retention-days: 30
+          name: final-${{ inputs.episode }}
+          path: final.mp4

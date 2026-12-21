@@ -109,7 +109,7 @@ def main():
     if not browser:
         sys.exit("Couldn't find Google Chrome, Chromium or Edge. Install Chrome, or set CHROME_PATH to its executable.\n"
                  f"You can still render by hand: python3 {sys.argv[0]} {a.channel} {a.episode} --open, then click Export video.")
-    url = base + ("&autoexport=1" if a.mp4 else "&sheet=" + urllib.parse.quote(a.preview)) + "&rs=" + os.environ.get("JT_RS", "1") + ("&noaudio=1" if os.environ.get("JT_NOAUDIO") else "") + ("&ar=169" if os.environ.get("JT_AR") else "")
+    url = base + ("&autoexport=1" if a.mp4 else "&sheet=" + urllib.parse.quote(a.preview)) + "&rs=" + os.environ.get("JT_RS", "1") + ("&noaudio=1" if os.environ.get("JT_NOAUDIO") else "") + ("&ar=169" if os.environ.get("JT_AR") else "") + ("&t0=%s&t1=%s" % (os.environ["JT_T0"], os.environ["JT_T1"]) if os.environ.get("JT_T0") else "")
     profile = tempfile.mkdtemp(prefix="bsr-chrome-")
     cmd = [browser, "--headless=new", f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check",
            "--autoplay-policy=no-user-gesture-required", "--ignore-gpu-blocklist", "--enable-gpu-rasterization",
