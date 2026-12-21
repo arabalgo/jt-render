@@ -1141,6 +1141,9 @@ function makeIcon(spec) {
   else if (kind === 'scissors') { g.save(); g.rotate(-0.42); rr(-24, -190, 48, 250, 22); g.restore(); g.save(); g.rotate(0.42); rr(-24, -190, 48, 250, 22); g.restore();
     [-70, 70].forEach(x => { g.beginPath(); g.arc(x, 120, 54, 0, 7); g.stroke(); g.lineWidth = 22; g.stroke(); g.lineWidth = 10; }); g.fillStyle = gold[2]; g.beginPath(); g.arc(0, 0, 18, 0, 7); g.fill(); }
   else if (kind === 'rock') { g.beginPath(); g.moveTo(-100, 80); g.lineTo(-130, -10); g.lineTo(-60, -90); g.lineTo(60, -100); g.lineTo(130, -20); g.lineTo(100, 80); g.closePath(); g.fill(); g.stroke(); }
+  else if (kind === 'star') { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 80 : 190, a = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r + 10); } g.closePath(); g.fill(); g.stroke(); }
+  else if (kind === 'shield') { g.beginPath(); g.moveTo(-130, -140); g.lineTo(130, -140); g.lineTo(130, 20); g.quadraticCurveTo(130, 130, 0, 190); g.quadraticCurveTo(-130, 130, -130, 20); g.closePath(); g.fill(); g.stroke(); g.fillStyle = gold[0]; g.beginPath(); g.moveTo(-60, -90); g.lineTo(60, -90); g.lineTo(60, 10); g.quadraticCurveTo(60, 70, 0, 110); g.quadraticCurveTo(-60, 70, -60, 10); g.closePath(); g.fill(); }
+  else if (kind === 'heart') { g.beginPath(); g.moveTo(0, 150); g.bezierCurveTo(-210, 10, -140, -170, 0, -70); g.bezierCurveTo(140, -170, 210, 10, 0, 150); g.closePath(); g.fill(); g.stroke(); }
   else { g.font = '900 360px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText('?', 0, 10); g.fillText('?', 0, 10); }
   if (state === 'cracked') { g.shadowBlur = 0; g.strokeStyle = '#2a1a00'; g.lineWidth = 9; g.beginPath(); g.moveTo(-10, -170); g.lineTo(18, -90); g.lineTo(-26, -20); g.lineTo(22, 60); g.lineTo(-6, 150); g.stroke(); }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
@@ -1158,10 +1161,25 @@ function makeRing(spec) {
   m2.rotation.x = -Math.PI / 2; m2.position.y = 0.08; body.add(m2);
   return { g: grp, body, legs: [], h: 0.2 };
 }
+function makeBird(c) {
+  const grp = new THREE.Group(), body = new THREE.Group(); grp.add(body);
+  const col = new THREE.MeshStandardMaterial({ color: c || '#8d949c', roughness: 0.8 }), red = new THREE.MeshStandardMaterial({ color: '#d32f2f', roughness: 0.7 }), org = new THREE.MeshStandardMaterial({ color: '#ff9800', roughness: 0.7 });
+  const bd = new THREE.Mesh(new THREE.SphereGeometry(0.9, 18, 14), col); bd.scale.set(1, 0.9, 1.2); bd.position.y = 1.1; body.add(bd);
+  const hd = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), col); hd.position.set(0, 1.9, 0.7); body.add(hd);
+  const bk = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.45, 10), org); bk.rotation.x = Math.PI / 2; bk.position.set(0, 1.85, 1.3); body.add(bk);
+  [-0.18, 0.18].forEach(x => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: '#111' })); e.position.set(x * 1.5, 2.0, 1.1); body.add(e); });
+  const sc = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.11, 8, 18), red); sc.rotation.x = Math.PI / 2; sc.position.set(0, 1.55, 0.62); body.add(sc);
+  const tl = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.12, 0.7), col); tl.position.set(0, 1.05, -1.05); tl.rotation.x = 0.3; body.add(tl);
+  [-1, 1].forEach(x => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.55, 1.1), col); w.position.set(x * 0.95, 1.15, -0.05); w.rotation.z = x * 0.25; body.add(w); });
+  const legs = [];
+  [-0.3, 0.3].forEach(x => { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 6), org); l.position.set(x, 0.25, 0.1); body.add(l); legs.push(l); });
+  grp.scale.setScalar(1.2);
+  return { g: grp, body, legs, h: 2.4 };
+}
 const PROP_MAKERS = {
   cat: c => makeAnimal('cat', c), dog: (c, s) => ((s && s.tank) || String(c).toLowerCase() === '#b06a3b' ? makeTank(c) : makeAnimal('dog', c)), tank: c => makeTank(c), mouse: c => makeAnimal('mouse', c), bunny: c => makeAnimal('bunny', c),
   frog: makeFrogProp, car: makeCar, gift: makeGift, orb: makeOrb, bed: makeBed, chair: makeChair, bench: makeBench, ball: makeBall,
-  icon: (c, s) => makeIcon(s), ring: (c, s) => makeRing(s),
+  bird: makeBird, icon: (c, s) => makeIcon(s), ring: (c, s) => makeRing(s),
   tv: (c, s) => makeTV(s), cups: (c, s) => makeCups(s), poster: (c, s) => makePoster(s),
 };
 const propPool = {}, propNow = [];
@@ -1646,6 +1664,7 @@ function placeActors(sc, LT0, P0) {
     else if (a.to) yaw = Math.atan2(to[0] - from[0], to[1] - from[1]);
     else yaw = 0;
     k.root.rotation.set(0, yaw, 0);
+    { const ssz = a.size || 1, sxv = a.sx != null ? lerp(a.sx, a.sxTo != null ? a.sxTo : a.sx, clamp01((p - (a.sxAt || 0)) / 0.3)) : 1; k.root.scale.set(sxv * ssz, ssz, sxv * ssz); }
     actorYaw0[a.id] = Array.isArray(a.rot) ? a.rot[0] * D2R : yaw;
     let anim = a.anim || (a.to && mp < 1 ? 'walk' : 'idle'), face = a.face || 'neutral', prevAnim = null, switchAt = 0, hold = a.hold || null;
     (a.then || []).forEach(c => { if (p >= c.p) { if (c.anim && c.anim !== anim) { prevAnim = anim; anim = c.anim; switchAt = c.p; } if (c.face) face = c.face; if (c.hold !== undefined) hold = c.hold; } });

@@ -7,12 +7,12 @@ import edge_tts
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "episodes", sys.argv[1])
 GAPS = {int(a.split("=")[0]): float(a.split("=")[1]) for a in sys.argv[2:]}
-GAP, PUNCH = 0.14, 0.5
+GAP, PUNCH = float(os.environ.get("JT_GAP", "0.14")), float(os.environ.get("JT_PUNCH", "0.5"))
 ep_txt = open(os.path.join(EP, "episode.js"), encoding="utf-8").read()
 ep = json.loads(ep_txt[ep_txt.index("{"):ep_txt.rindex("}") + 1])
 lines = [sc["text"] for sc in ep["scenes"]]
 async def one(i, text):
-    c = edge_tts.Communicate(text, "en-US-BrianNeural", rate="+40%", boundary="WordBoundary")
+    c = edge_tts.Communicate(text, "en-US-BrianNeural", rate=os.environ.get("JT_RATE", "+40%"), boundary="WordBoundary")
     ev, raw = [], os.path.join(EP, "_l%02d.mp3" % i)
     with open(raw, "wb") as f:
         async for ch in c.stream():
